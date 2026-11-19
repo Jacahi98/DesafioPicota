@@ -40,6 +40,30 @@ const collaborators = [
     // Recortado al texto, sin margen: a h-9 se vería mucho mayor que los demás.
     imgClass: "h-6",
   },
+  // Las tres entidades de Cantabria van con sus colores oficiales, sin teñir
+  // (a diferencia de Dacia y Vidal de la Peña): son escudos e identidades
+  // institucionales que no se deben recolorear. Solo se recortaron al
+  // contenido y se pasaron a WebP con fondo transparente.
+  {
+    name: "Gobierno de Cantabria · Consejería de Cultura, Turismo y Deporte",
+    src: "/logo-gobierno-cantabria.webp",
+    width: 226,
+    height: 160,
+    imgClass: "h-12",
+  },
+  {
+    name: "Deporte Cantabria",
+    src: "/logo-deporte-cantabria.webp",
+    width: 506,
+    height: 160,
+  },
+  {
+    name: "Sociedad Regional de Cultura y Deporte (SRCD)",
+    src: "/logo-srcd.webp",
+    width: 309,
+    height: 160,
+    imgClass: "h-12",
+  },
 ];
 
 // InfiniteSlider pinta {children}{children} y desplaza media tira, asi que
