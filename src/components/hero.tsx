@@ -26,7 +26,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      id="top"
+      id="top" data-track-section="inicio"
       className="relative overflow-hidden border-b border-[var(--border)]"
     >
       <motion.div
@@ -67,7 +67,7 @@ export function Hero() {
             className="mt-8 flex justify-center"
           >
             <Link
-              href="/preinscripcion"
+              href="/preinscripcion" data-track="cta-hero"
               className="inline-flex items-center gap-2 rounded-sm bg-[var(--pine)] px-8 py-3.5 text-base font-semibold uppercase tracking-wider text-[var(--pine-ink)] transition-opacity hover:opacity-90"
             >
               <UserPlus size={18} className="shrink-0" aria-hidden />

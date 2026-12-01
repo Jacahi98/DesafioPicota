@@ -415,6 +415,7 @@ export function RunnerShare({ number, modality }: { number: number; modality: Mo
       <button
         type="button"
         onClick={share}
+        data-track="compartir-imagen"
         disabled={!ready}
         className="inline-flex items-center gap-2 rounded-sm bg-[var(--pine)] px-5 py-3 text-sm font-semibold text-[var(--pine-ink)] transition-opacity hover:opacity-90 disabled:opacity-60"
       >
@@ -427,7 +428,7 @@ export function RunnerShare({ number, modality }: { number: number; modality: Mo
         </p>
       )}
       {fallbackImage && (
-        <button type="button" onClick={saveImage} className="mt-2 text-sm font-semibold text-[var(--pine)] underline underline-offset-4">
+        <button type="button" onClick={saveImage} data-track="guardar-imagen" className="mt-2 text-sm font-semibold text-[var(--pine)] underline underline-offset-4">
           Guardar la imagen
         </button>
       )}

@@ -13,7 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="admin-terminal flex min-h-svh flex-col">
+    <div className="admin-terminal flex min-h-svh flex-col" data-picota-admin>
       <MatrixRain />
       <div className="relative z-10 flex flex-1 flex-col">{children}</div>
     </div>

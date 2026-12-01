@@ -43,6 +43,7 @@ export function PreinscriptionChecker() {
         <button
           type="submit"
           disabled={isPending}
+          data-track="comprobar-localizador"
           className="rounded-sm bg-[var(--pine)] px-6 py-3 text-sm font-semibold text-[var(--pine-ink)] transition-opacity hover:opacity-90 disabled:opacity-60"
         >
           {isPending ? "Comprobando…" : "Comprobar"}

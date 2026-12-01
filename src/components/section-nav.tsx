@@ -59,6 +59,7 @@ export function SectionNav() {
             aria-label={disabled ? `${s.label} (próximamente)` : s.label}
             title={disabled ? "Próximamente" : undefined}
             aria-current={active ? "page" : undefined}
+            data-track={s.id === "top" ? "nav-inicio" : `nav-${s.id}`}
             className={`${disabled ? "opacity-45 " : ""}relative flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border bg-[var(--paper-raised)] text-sm transition-colors sm:h-10 sm:w-auto sm:px-4 ${
               active
                 ? "border-[var(--border)] font-semibold text-[var(--pine)]"

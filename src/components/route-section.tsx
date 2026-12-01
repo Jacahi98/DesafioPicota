@@ -145,7 +145,7 @@ function ExpandToggle({
     <button
       type="button"
       onClick={onClick}
-      aria-pressed={expanded}
+      aria-pressed={expanded} data-track={label === "el mapa" ? "mapa-ampliar" : "perfil-ampliar"}
       aria-label={expanded ? `Volver a la vista dividida` : `Ampliar ${label}`}
       title={expanded ? "Volver a la vista dividida" : `Ampliar ${label}`}
       className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--paper)]/90 text-[var(--text-dim)] backdrop-blur-sm transition-colors hover:text-[var(--ink)]"
@@ -342,7 +342,7 @@ function ModalityToggle({
           key={modality}
           type="button"
           onClick={() => onSelect(modality)}
-          aria-pressed={activeModality === modality}
+          aria-pressed={activeModality === modality} data-track={modality === "trekking" ? "modalidad-trail" : "modalidad-andarines"}
           className={`px-3 py-1.5 transition-colors ${
             activeModality === modality
               ? "bg-[var(--pine)] text-[var(--pine-ink)]"
@@ -560,7 +560,7 @@ export function RouteSection() {
   const activeProgress = activeModality === "trekking" ? trekkingProgress : andarinesProgress;
 
   return (
-    <section id="recorrido" className="px-6 py-24 sm:px-8">
+    <section id="recorrido" data-track-section="recorrido" className="px-6 py-24 sm:px-8">
       <div className="mx-auto max-w-5xl">
         {/* Título+stats y mapa/perfil viven en el mismo wrapper con scroll
             "carril" (el spacer de PIN_SCROLL_PX) y son sticky los dos, cada

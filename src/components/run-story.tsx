@@ -60,7 +60,7 @@ function Word({ slide, index, p }: { slide: (typeof SLIDES)[number]; index: numb
       {last && (
         <motion.div style={{ pointerEvents }} className="mt-8">
           <Link
-            href="/preinscripcion"
+            href="/preinscripcion" data-track="cta-historia"
             className="inline-flex items-center gap-2 rounded-sm bg-[#f4ddb8] px-8 py-3.5 text-base font-semibold uppercase tracking-wider text-[#2b0a0a] transition-opacity hover:opacity-90"
           >
             Inscríbete
@@ -81,7 +81,7 @@ export function RunStory() {
   // Con "reducir movimiento" no hay escena fija: cada foto va una debajo de otra, con su palabra.
   if (reduce) {
     return (
-      <section aria-labelledby="corre-titulo" className="bg-[#2b0a0a]">
+      <section aria-labelledby="corre-titulo" data-track-section="historia" className="bg-[#2b0a0a]">
         <h2 id="corre-titulo" className="sr-only">
           Así se corre la Picota
         </h2>
@@ -117,7 +117,7 @@ export function RunStory() {
     <section
       ref={ref}
       aria-labelledby="corre-titulo"
-      style={{ height: `${N * 75 + 25}svh` }}
+      style={{ height: `${N * 75 + 25}svh` }} data-track-section="historia"
       className="relative border-b border-[var(--border)] bg-[#2b0a0a]"
     >
       <h2 id="corre-titulo" className="sr-only">

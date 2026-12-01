@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import { trackFunnel } from "@/lib/track";
 import { registerAction, type RegisterState } from "@/app/preinscripcion/actions";
 import {
   MODALITIES,
@@ -145,10 +146,22 @@ export function RegistrationForm() {
   // Se mide con el reloj del cliente en los dos extremos (carga y clic de envío),
   // así un móvil con la hora mal puesta no falla contra el reloj del servidor.
   const submittedRef = useRef<HTMLInputElement>(null);
+  // Analítica anónima del embudo (ver src/lib/track.ts): empezar, cada paso alcanzado, enviar y los errores. Nunca lleva datos de la
+  // persona: solo el número de paso y el NOMBRE del primer campo con error.
+  const startedTracking = useRef(false);
+  const startOnce = () => {
+    if (startedTracking.current) return;
+    startedTracking.current = true;
+    trackFunnel("form_start");
+  };
+  useEffect(() => {
+    if (state.status === "error") trackFunnel("form_error", Object.keys(state.errors ?? {})[0]?.slice(0, 30) ?? "general");
+  }, [state]);
   const serverErrors = state.status === "error" ? state.errors ?? {} : {};
   const errors = { ...serverErrors, ...clientErrors };
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
+    startOnce();
     setV((prev) => ({ ...prev, [key]: value }));
     setClientErrors((prev) => {
       if (!(key in prev)) return prev;
@@ -185,7 +198,12 @@ export function RegistrationForm() {
     return true;
   }
 
-  const next = () => validateStep() && setStep((s) => Math.min(s + 1, STEPS.length - 1));
+  const next = () => {
+    if (!validateStep()) return;
+    startOnce();
+    trackFunnel(`form_paso_${Math.min(step + 2, STEPS.length)}`); // paso al que llega (2 = Federación, 3 = Tus datos, 4 = Resumen)
+    setStep((s) => Math.min(s + 1, STEPS.length - 1));
+  };
   const back = () => setStep((s) => Math.max(s - 1, 0));
 
   // Si el servidor devuelve errores de un campo, lleva al paso donde está.
@@ -498,6 +516,7 @@ export function RegistrationForm() {
               type="submit"
               onClick={() => {
                 if (submittedRef.current) submittedRef.current.value = String(Date.now());
+                trackFunnel("form_submit");
               }}
               disabled={isPending || !v.privacyConsent || !v.clubConsent}
               className="rounded-sm bg-[var(--pine)] px-6 py-3 text-sm font-semibold text-[var(--pine-ink)] transition-opacity hover:opacity-90 disabled:opacity-60"
