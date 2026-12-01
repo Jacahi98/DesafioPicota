@@ -3,7 +3,7 @@ import { MODALITIES, GUARDIAN_AUTH_PATH, FEDERATED_LICENSE_SHORT, CONTACT_EMAIL,
 import { escapeHtml } from "@/lib/escape-html";
 
 let _resend: Resend | null = null;
-function getResend() {
+export function getResend() {
   if (!_resend) _resend = new Resend(process.env.RESEND_API_KEY);
   return _resend;
 }
@@ -16,7 +16,7 @@ const GUARDIAN_AUTH_URL = `https://desafiopicota.com${GUARDIAN_AUTH_PATH}`;
 // mano. Un único tema claro a propósito: el soporte de prefers-color-scheme
 // en clientes de correo es demasiado desigual (Outlook lo ignora, Gmail solo
 // a veces) para fiarse de un email adaptable de verdad.
-const COLOR = {
+export const COLOR = {
   paper: "#f4ddb8",
   paperRaised: "#faecd4",
   border: "#dcb787",
@@ -32,7 +32,7 @@ const COLOR = {
 // por el que pasan las filas, para que ningún valor del usuario (nombre, club,
 // email…) llegue al HTML sin pasar por escapeHtml. word-break evita que un
 // email largo sin espacios ensanche la tabla en clientes estrechos.
-function row(label: string, value: string, { strong = false } = {}) {
+export function row(label: string, value: string, { strong = false } = {}) {
   return `
     <tr>
       <td style="padding:11px 0;border-top:1px solid ${COLOR.border};font:600 11px/1.4 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:${COLOR.textDim};white-space:nowrap;">

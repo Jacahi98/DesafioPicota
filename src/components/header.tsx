@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SectionNav } from "@/components/section-nav";
 import { Logo } from "@/components/core/logo";
+import { socialRunVisible } from "@/lib/social-run";
 
 export function Header() {
   return (
@@ -11,7 +12,8 @@ export function Header() {
         </Link>
 
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-          <SectionNav />
+          {/* El enlace de la Social Run solo existe mientras SOCIAL_RUN_VISIBLE esté activo. */}
+          <SectionNav showSocialRun={socialRunVisible()} />
         </div>
       </div>
     </header>

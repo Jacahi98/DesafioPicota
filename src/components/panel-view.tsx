@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { setPaymentStatusAction } from "@/app/panel/actions";
+import { SocialRunPanel, type SocialRunRow } from "@/components/social-run-panel";
+import { SOCIAL_RUN } from "@/lib/social-run";
 
 // Vistas del panel: Resumen (gráficas), Lista (buscar, filtrar, abrir una persona)
 // y Tabla (solo en pantallas anchas). Recibe los datos ya preparados por el
@@ -50,6 +52,8 @@ type Props = {
   buckets: Bucket[];
   nowMs: number;
   beforeOpening: number;
+  // Solo se pasa cuando la Social Run es visible (lib/social-run.ts): sin esto no hay pestaña «social run» en el panel.
+  socialRun?: SocialRunRow[];
 };
 
 const TZ = "Europe/Madrid";
@@ -713,15 +717,18 @@ function MailTable({ rows }: { rows: PanelRow[] }) {
 
 /* ---------- Contenedor con pestañas ---------- */
 export function PanelView(props: Props) {
-  const [tab, setTab] = useState<"resumen" | "lista" | "tabla" | "problemas">("resumen");
+  const [tab, setTab] = useState<"resumen" | "lista" | "tabla" | "problemas" | "social">("resumen");
   const f = useFilters(props.rows);
   const alerts = props.rows.filter(mailAlert).length;
-  const tabs = [
+  const baseTabs = [
     ["resumen", "resumen", ""],
     ["lista", `lista (${props.rows.length})`, ""],
     ["tabla", "tabla", "hidden md:inline-block"],
     ["problemas", `problemas${alerts > 0 ? ` (${alerts})` : ""}`, alerts > 0 ? "text-[var(--accent-rose)]" : ""],
   ] as const;
+  const tabs: readonly (readonly [typeof tab, string, string])[] = props.socialRun
+    ? [...baseTabs, ["social", `social run (${props.socialRun.length})`, ""] as const]
+    : baseTabs;
   return (
     <div className="mt-8 font-mono">
       {alerts > 0 && (
@@ -760,6 +767,7 @@ export function PanelView(props: Props) {
         </div>
       )}
       {tab === "problemas" && <MailTable rows={props.rows} />}
+      {tab === "social" && props.socialRun && <SocialRunPanel rows={props.socialRun} capacity={SOCIAL_RUN.capacity} />}
     </div>
   );
 }

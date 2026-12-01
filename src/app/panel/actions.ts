@@ -3,9 +3,9 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { eq, and, gt, sql } from "drizzle-orm";
+import { eq, and, gt, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { registrations, adminLoginAttempts, adminPatternConfig } from "@/db/schema";
+import { registrations, adminLoginAttempts, adminPatternConfig, socialRunRegistrations } from "@/db/schema";
 import {
   checkPassword,
   sessionCookieValue,
@@ -185,6 +185,19 @@ export async function setPaymentStatusAction(formData: FormData) {
     .update(registrations)
     .set({ paymentStatus: status, paymentUpdatedBy: adminLabel(adminId), paymentUpdatedAt: new Date() })
     .where(eq(registrations.id, id));
+  revalidatePath(ADMIN_URL);
+}
+
+// Libera la plaza de la Social Run de una persona (borrado lógico: la fila se queda con deleted_at, no cuenta para el aforo ni para el
+// correo repetido, y la plaza vuelve a estar libre al instante). Solo con sesión de administrador, comprobado aquí en el servidor.
+export async function releaseSocialRunSpotAction(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Identificador no válido");
+  await getDb()
+    .update(socialRunRegistrations)
+    .set({ deletedAt: new Date() })
+    .where(and(eq(socialRunRegistrations.id, id), isNull(socialRunRegistrations.deletedAt)));
   revalidatePath(ADMIN_URL);
 }
 

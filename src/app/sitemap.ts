@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { socialRunVisible } from "@/lib/social-run";
 
 // Una sola página (todo el contenido vive en / con anclas), así que el
 // sitemap tiene una única entrada. Si algún día hay rutas reales, se añaden
 // aquí.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const pages: MetadataRoute.Sitemap = [
     {
       url: "https://desafiopicota.com",
       lastModified: new Date(),
@@ -12,4 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
   ];
+  // La Social Run solo sale en el mapa del sitio cuando es pública (oculta = no existe).
+  if (socialRunVisible()) {
+    pages.push({ url: "https://desafiopicota.com/social-run", lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 });
+  }
+  return pages;
 }

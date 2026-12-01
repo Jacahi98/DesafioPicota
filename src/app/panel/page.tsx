@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { desc, eq, getTableColumns, isNull } from "drizzle-orm";
 import { getDb } from "@/db";
-import { registrations, adminPatternConfig } from "@/db/schema";
+import { registrations, adminPatternConfig, socialRunRegistrations } from "@/db/schema";
+import { SOCIAL_RUN_PACES, socialRunVisible, type SocialRunPace } from "@/lib/social-run";
 import { isValidSession, isValidPatternGate, adminLabel, ADMIN_COOKIE, PATTERN_GATE_COOKIE } from "@/lib/admin-auth";
 import { MODALITIES, formatPrice, needsGuardianConsent } from "@/lib/registration";
 import { REGISTRATION_OPENS_AT, REGISTRATION_DEADLINE } from "@/lib/registration-window";
@@ -12,6 +13,7 @@ import { PatternSetup } from "@/app/panel/pattern-setup";
 import { TerminalBoot } from "@/components/terminal-boot";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { PanelView, type PanelRow, type Bucket } from "@/components/panel-view";
+import type { SocialRunRow } from "@/components/social-run-panel";
 
 // Fecha y hora en hora de España (el servidor corre en UTC).
 const fmtMadrid = (d: Date, withSeconds = false) =>
@@ -139,6 +141,33 @@ export default async function AdminPage({
     /* sin columna todavía */
   }
 
+  // Pestaña «social run»: solo existe si la Social Run es visible (oculta = el panel ni la menciona). Con try/catch: si la tabla aún no
+  // existe, el panel sigue funcionando.
+  let socialRun: SocialRunRow[] | undefined;
+  if (socialRunVisible()) {
+    try {
+      const filas = await getDb()
+        .select()
+        .from(socialRunRegistrations)
+        .where(isNull(socialRunRegistrations.deletedAt))
+        .orderBy(desc(socialRunRegistrations.createdAt));
+      socialRun = filas.map((r) => ({
+        id: r.id,
+        createdAt: new Date(r.createdAt).toISOString(),
+        firstName: r.firstName,
+        lastName: r.lastName,
+        email: r.email,
+        phone: r.phone,
+        emergencyPhone: r.emergencyPhone,
+        pace: r.pace,
+        paceLabel: r.pace in SOCIAL_RUN_PACES ? SOCIAL_RUN_PACES[r.pace as SocialRunPace].label : r.pace,
+        reference: r.reference,
+      }));
+    } catch {
+      socialRun = [];
+    }
+  }
+
   const fechas = rows.map((r) => new Date(r.createdAt));
   const { ultimaHora, ultimas24h, ultima } = resumenEnVivo(fechas);
   const { buckets, nowMs, beforeOpening } = datosDeGraficas(fechas);
@@ -214,6 +243,7 @@ export default async function AdminPage({
         buckets={buckets}
         nowMs={nowMs}
         beforeOpening={beforeOpening}
+        socialRun={socialRun}
       />
 
       <div className="mt-8">

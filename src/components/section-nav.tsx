@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Route, UserPlus } from "lucide-react";
+import { Footprints, Home, Route, UserPlus } from "lucide-react";
 import { BorderTrail } from "@/components/core/border-trail";
 import { RegistrationRing } from "@/components/registration-ring";
 
@@ -16,9 +16,13 @@ const SECTIONS = [
   { id: "preinscripcion", href: "/preinscripcion", label: "Preinscripción", icon: UserPlus },
 ] as const;
 
-type SectionId = (typeof SECTIONS)[number]["id"];
+// Solo se añade cuando la Social Run es visible (ver lib/social-run.ts).
+const SOCIAL_RUN_SECTION = { id: "social-run", href: "/social-run", label: "Social Run", icon: Footprints } as const;
 
-export function SectionNav() {
+type SectionId = (typeof SECTIONS)[number]["id"] | typeof SOCIAL_RUN_SECTION.id;
+
+export function SectionNav({ showSocialRun = false }: { showSocialRun?: boolean }) {
+  const sections = showSocialRun ? [...SECTIONS, SOCIAL_RUN_SECTION] : SECTIONS;
   const pathname = usePathname();
   const [homeSection, setHomeSection] = useState<"top" | "recorrido">("top");
 
@@ -45,11 +49,17 @@ export function SectionNav() {
   }, [pathname]);
 
   const current: SectionId | null =
-    pathname === "/" ? homeSection : pathname.startsWith("/preinscripcion") ? "preinscripcion" : null;
+    pathname === "/"
+      ? homeSection
+      : pathname.startsWith("/preinscripcion")
+        ? "preinscripcion"
+        : pathname.startsWith("/social-run")
+          ? "social-run"
+          : null;
 
   return (
     <nav aria-label="Secciones" className="flex items-center gap-1.5 sm:gap-2">
-      {SECTIONS.map((s) => {
+      {sections.map((s) => {
         const active = s.id === current;
         const disabled = "disabled" in s && s.disabled;
         return (

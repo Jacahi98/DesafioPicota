@@ -60,6 +60,32 @@ export const registrations = pgTable("registrations", {
 export type Registration = typeof registrations.$inferSelect;
 export type NewRegistration = typeof registrations.$inferInsert;
 
+// Social Run (fin de semana del 15 de enero de 2027): inscripciones aparte de las de la carrera, con su propio aforo (40).
+// Creada a mano (ver docs/db/2026-12-social-run.sql). Una fila con deleted_at no cuenta para plazas ni para el correo repetido.
+export const socialRunRegistrations = pgTable("social_run_registrations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  emergencyPhone: text("emergency_phone").notNull(),
+  // "tranquilo" | "medio" | "alegre": para formar los grupos.
+  pace: text("pace").notNull(),
+
+  reference: text("reference").notNull().unique(),
+  privacyConsentAt: timestamp("privacy_consent_at", { withTimezone: true }).notNull(),
+  // Participación voluntaria, bajo la propia responsabilidad y apto para correr.
+  riskConsentAt: timestamp("risk_consent_at", { withTimezone: true }).notNull(),
+
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
+}, (t) => [
+  uniqueIndex("social_run_email_active_uniq").on(t.email).where(sql`${t.deletedAt} IS NULL`),
+]);
+
+export type SocialRunRegistration = typeof socialRunRegistrations.$inferSelect;
+
 // Intentos de login en /admin, para limitar por IP y frenar fuerza bruta —
 // no hace falta borrar filas antiguas: el volumen de un panel de dos
 // personas es insignificante y las consultas siempre acotan por fecha.
