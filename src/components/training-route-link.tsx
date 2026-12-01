@@ -8,7 +8,6 @@ export function TrainingRouteLink() {
     <a
       href={TRAINING_URL}
       target="_blank"
-      data-track="wikiloc"
       rel="noopener noreferrer"
       className="group relative mx-auto mt-14 flex max-w-2xl items-center gap-4 overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--paper-raised)] px-5 py-5 shadow-[var(--shadow)] transition-colors hover:border-[var(--pine)] sm:gap-5 sm:px-6"
     >

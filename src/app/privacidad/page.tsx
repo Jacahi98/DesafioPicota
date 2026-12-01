@@ -203,17 +203,8 @@ export default function PrivacidadPage() {
 
           <Section title="Analítica y cookies">
             <p>
-              La web mide las visitas y el rendimiento de forma anónima y agregada, con Vercel Analytics, Vercel Speed
-              Insights y una analítica propia. La analítica propia cuenta las páginas vistas, de qué sitio llega la
-              visita, el tipo de dispositivo, el navegador y el país, y qué secciones y botones se usan (por ejemplo,
-              cuántas personas pulsan «Preinscripción»).
-            </p>
-            <p>
-              No guarda tu dirección IP ni nada que te identifique. Calcula un código que mezcla tu IP y tu navegador
-              con un secreto del servidor y con el día; ese código cambia cada día y no se puede deshacer, así que no
-              permite reconocerte de un día para otro. No escribe nada en tu dispositivo y respeta la opción «no
-              rastrear» de tu navegador. Estos datos se conservan 180 días. No utilizamos cookies publicitarias ni de
-              seguimiento.
+              La web usa Vercel Analytics y Vercel Speed Insights para medir las visitas y el rendimiento de forma
+              agregada. No utilizamos cookies publicitarias ni de seguimiento.
             </p>
           </Section>
 

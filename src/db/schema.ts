@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, integer, bigint, timestamp, uuid, date, pgEnum, boolean, uniqueIndex, index } from "drizzle-orm/pg-core";
+import { pgTable, text, integer, timestamp, uuid, date, pgEnum, boolean, uniqueIndex } from "drizzle-orm/pg-core";
 
 export const modalityEnum = pgEnum("modality", ["trekking", "andarines"]);
 export const paymentStatusEnum = pgEnum("payment_status", ["pending", "confirmed", "cancelled"]);
@@ -80,30 +80,3 @@ export const adminPatternConfig = pgTable("admin_pattern_config", {
   updatedBy: text("updated_by"),
   updatedAt: timestamp("updated_at", { withTimezone: true }),
 });
-
-// Analítica propia de la web (ver src/lib/analytics.ts): una fila por visita, clic, sección vista o paso del embudo. ANÓNIMA: no hay
-// IP ni nada personal; `visitor` es un código que cambia cada día. Las filas de más de RETENTION_DAYS se borran solas. Creada a mano en la
-// Neon real (docs/db/2026-12-analitica.sql); se declara aquí para que drizzle-kit no la borre.
-export const analyticsEvents = pgTable(
-  "analytics_events",
-  {
-    id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
-    at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
-    visitor: text("visitor").notNull(),
-    pv: text("pv").notNull(), // identificador de la carga de página (aleatorio)
-    type: text("type").notNull(), // pv | eng | click | view | funnel
-    path: text("path").notNull(),
-    name: text("name"),
-    val: text("val"),
-    // Solo en las filas "pv": de dónde llega, con qué dispositivo y desde qué país.
-    source: text("source"),
-    device: text("device"),
-    browser: text("browser"),
-    os: text("os"),
-    country: text("country"),
-    // Solo en las filas "eng": segundos con la página visible y % máximo de scroll.
-    dur: integer("dur"),
-    scroll: integer("scroll"),
-  },
-  (t) => [index("analytics_events_at_idx").on(t.at), index("analytics_events_type_at_idx").on(t.type, t.at)]
-);

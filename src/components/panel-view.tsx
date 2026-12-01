@@ -2,8 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { setPaymentStatusAction } from "@/app/panel/actions";
-import { VisitsView } from "@/components/visits-view";
-import type { VisitsData } from "@/lib/analytics-summary";
 
 // Vistas del panel: Resumen (gráficas), Lista (buscar, filtrar, abrir una persona)
 // y Tabla (solo en pantallas anchas). Recibe los datos ya preparados por el
@@ -52,7 +50,6 @@ type Props = {
   buckets: Bucket[];
   nowMs: number;
   beforeOpening: number;
-  visits: VisitsData; // analítica de la web (pestaña "visitas")
 };
 
 const TZ = "Europe/Madrid";
@@ -716,13 +713,11 @@ function MailTable({ rows }: { rows: PanelRow[] }) {
 
 /* ---------- Contenedor con pestañas ---------- */
 export function PanelView(props: Props) {
-  // "visitas" va la primera y es la que se abre: es lo que más interesa a quien no gestiona las inscripciones (cuánta gente entra y qué hace).
-  const [tab, setTab] = useState<"visitas" | "resumen" | "lista" | "tabla" | "problemas">("visitas");
+  const [tab, setTab] = useState<"resumen" | "lista" | "tabla" | "problemas">("resumen");
   const f = useFilters(props.rows);
   const alerts = props.rows.filter(mailAlert).length;
   const tabs = [
-    ["visitas", "visitas", ""],
-    ["resumen", "inscripciones", ""],
+    ["resumen", "resumen", ""],
     ["lista", `lista (${props.rows.length})`, ""],
     ["tabla", "tabla", "hidden md:inline-block"],
     ["problemas", `problemas${alerts > 0 ? ` (${alerts})` : ""}`, alerts > 0 ? "text-[var(--accent-rose)]" : ""],
@@ -757,7 +752,6 @@ export function PanelView(props: Props) {
           </button>
         ))}
       </div>
-      {tab === "visitas" && <VisitsView data={props.visits} />}
       {tab === "resumen" && <Summary {...props} />}
       {(tab === "lista" || tab === "tabla") && (
         <div className="flex flex-col gap-3">

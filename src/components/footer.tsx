@@ -97,7 +97,7 @@ function CollaboratorBadge({ logo }: { logo: Collaborator }) {
 
 export function Footer() {
   return (
-    <footer data-track-section="pie" className="mt-auto border-t border-[var(--border)] bg-[var(--paper-sunken)] py-10">
+    <footer className="mt-auto border-t border-[var(--border)] bg-[var(--paper-sunken)] py-10">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--sea)]">
           Colaboradores
@@ -139,7 +139,7 @@ export function Footer() {
           <Logo className="h-8" />
           <div className="flex items-center gap-5">
             <a
-              href="/privacidad" data-track="privacidad"
+              href="/privacidad"
               className="text-sm text-[var(--text-faint)] underline-offset-2 hover:text-[var(--text-dim)] hover:underline"
             >
               Privacidad

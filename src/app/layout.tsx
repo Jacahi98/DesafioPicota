@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Tracker } from "@/components/tracker";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MotionProvider } from "@/components/motion-provider";
 import { WaveLines } from "@/components/core/wave-lines";
@@ -83,7 +82,6 @@ export default function RootLayout({
         <WaveLines />
         <MotionProvider>{children}</MotionProvider>
         <Analytics />
-        <Tracker />
         <SpeedInsights />
       </body>
     </html>

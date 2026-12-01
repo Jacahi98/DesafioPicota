@@ -5,7 +5,6 @@ import { getDb } from "@/db";
 import { registrations, adminPatternConfig } from "@/db/schema";
 import { isValidSession, isValidPatternGate, adminLabel, ADMIN_COOKIE, PATTERN_GATE_COOKIE } from "@/lib/admin-auth";
 import { MODALITIES, formatPrice, needsGuardianConsent } from "@/lib/registration";
-import { getVisitsData } from "@/lib/analytics-queries";
 import { REGISTRATION_OPENS_AT, REGISTRATION_DEADLINE } from "@/lib/registration-window";
 import { loginAction, logoutAction } from "@/app/panel/actions";
 import { PatternGate } from "@/app/panel/pattern-gate";
@@ -140,9 +139,6 @@ export default async function AdminPage({
     /* sin columna todavía */
   }
 
-  // Analítica de la web (pestaña "visitas"). Si la tabla todavía no existe, devuelve vacío y el panel sigue funcionando.
-  const visits = await getVisitsData();
-
   const fechas = rows.map((r) => new Date(r.createdAt));
   const { ultimaHora, ultimas24h, ultima } = resumenEnVivo(fechas);
   const { buckets, nowMs, beforeOpening } = datosDeGraficas(fechas);
@@ -214,7 +210,6 @@ export default async function AdminPage({
       </div>
 
       <PanelView
-        visits={visits}
         rows={panelRows}
         buckets={buckets}
         nowMs={nowMs}
