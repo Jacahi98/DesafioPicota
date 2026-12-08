@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { CircleCheck } from "lucide-react";
 import { registerSocialRunAction, type SocialRunState } from "@/app/social-run/actions";
 import { ORGANIZER, CONTACT_EMAIL } from "@/lib/registration";
-import { SOCIAL_RUN, SOCIAL_RUN_PACES, socialRunSchema, type SocialRunPace } from "@/lib/social-run";
+import { SOCIAL_RUN, SOCIAL_RUN_SEXES, socialRunSchema, type SocialRunSex } from "@/lib/social-run";
 
 const initial: SocialRunState = { status: "idle" };
 
@@ -13,8 +13,7 @@ type Values = {
   lastName: string;
   email: string;
   phone: string;
-  emergencyPhone: string;
-  pace: SocialRunPace | "";
+  sex: SocialRunSex | "";
   adult: boolean;
   riskConsent: boolean;
   privacyConsent: boolean;
@@ -25,14 +24,13 @@ const empty: Values = {
   lastName: "",
   email: "",
   phone: "",
-  emergencyPhone: "",
-  pace: "",
+  sex: "",
   adult: false,
   riskConsent: false,
   privacyConsent: false,
 };
 
-const TEXT_FIELDS = ["firstName", "lastName", "email", "phone", "emergencyPhone", "pace"] as const;
+const TEXT_FIELDS = ["firstName", "lastName", "email", "phone", "sex"] as const;
 
 const inputClass =
   "rounded-sm border border-[var(--border)] bg-[var(--paper-raised)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--text-faint)] focus:border-[var(--pine)]";
@@ -95,7 +93,7 @@ export function SocialRunForm() {
         <CircleCheck size={40} className="mx-auto text-[var(--pine)]" aria-hidden="true" />
         <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--ink)]">¡Estás dentro, {state.firstName}!</h2>
         <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-dim)]">
-          Tienes tu plaza en la Social Run. {SOCIAL_RUN.whereNote}
+          Tienes tu plaza en la Social Run nocturna. {SOCIAL_RUN.whereNote}
         </p>
         <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--sea)]">Tu localizador</p>
         <p className="mt-1 font-mono text-3xl font-semibold tracking-widest text-[var(--pine)]">{state.reference}</p>
@@ -161,45 +159,25 @@ export function SocialRunForm() {
         <Field label="Teléfono" name="phone" error={errors.phone}>
           <input id="phone" type="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} placeholder="600123456" autoComplete="tel" className={inputClass} />
         </Field>
-        {/* autoComplete="off": si no, el navegador rellenaría el teléfono propio. */}
-        <Field label="Teléfono de emergencia" name="emergencyPhone" error={errors.emergencyPhone}>
-          <input id="emergencyPhone" type="tel" value={v.emergencyPhone} onChange={(e) => set("emergencyPhone", e.target.value)} placeholder="600123456" autoComplete="off" className={inputClass} />
-          <p className="mt-1 text-xs text-[var(--text-faint)]">
-            Solo para avisar a esta persona si hubiera una emergencia durante la salida. Debes haberle informado.
-          </p>
+        <Field label="Sexo" name="sex" error={errors.sex}>
+          <select id="sex" value={v.sex} onChange={(e) => set("sex", e.target.value as Values["sex"])} className={inputClass}>
+            <option value="" disabled>
+              Elige una opción
+            </option>
+            {(Object.keys(SOCIAL_RUN_SEXES) as SocialRunSex[]).map((key) => (
+              <option key={key} value={key}>
+                {SOCIAL_RUN_SEXES[key]}
+              </option>
+            ))}
+          </select>
         </Field>
       </div>
-
-      <fieldset className="flex flex-col gap-2.5">
-        <legend className="text-[11px] font-semibold uppercase tracking-wider text-[var(--sea)]">¿A qué ritmo te apetece correr?</legend>
-        <div className="grid gap-3 sm:grid-cols-3" id="pace" tabIndex={-1}>
-          {(Object.keys(SOCIAL_RUN_PACES) as SocialRunPace[]).map((key) => {
-            const selected = v.pace === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => set("pace", key)}
-                aria-pressed={selected}
-                className={`flex flex-col items-start gap-0.5 rounded-sm border px-4 py-3 text-left transition-colors ${
-                  selected ? "border-[var(--pine)] bg-[var(--paper-raised)]" : "border-[var(--border)] bg-transparent hover:border-[var(--pine)]"
-                }`}
-              >
-                <span className="font-semibold text-[var(--ink)]">{SOCIAL_RUN_PACES[key].label}</span>
-                <span className="text-xs text-[var(--text-faint)]">{SOCIAL_RUN_PACES[key].hint}</span>
-              </button>
-            );
-          })}
-        </div>
-        {errors.pace && <p className="text-xs text-[var(--accent-rose)]">{errors.pace}</p>}
-      </fieldset>
 
       <div className="rounded-sm border border-[var(--border)] bg-[var(--paper-raised)] px-4 py-3 text-xs leading-relaxed text-[var(--text-dim)]">
         <p className="font-semibold text-[var(--ink)]">Información básica sobre protección de datos</p>
         <p className="mt-1">
           <strong className="text-[var(--ink)]">Responsable:</strong> {ORGANIZER.legalName} ({ORGANIZER.nif}).{" "}
-          <strong className="text-[var(--ink)]">Finalidad:</strong> gestionar tu plaza en la Social Run, organizar los grupos y avisarte;
-          el teléfono de emergencia, solo para una emergencia durante la salida.{" "}
+          <strong className="text-[var(--ink)]">Finalidad:</strong> gestionar tu plaza en la Social Run nocturna y avisarte.{" "}
           <strong className="text-[var(--ink)]">Legitimación:</strong> tu consentimiento.{" "}
           <strong className="text-[var(--ink)]">Destinatarios:</strong> no se ceden datos salvo obligación legal; proveedores tecnológicos con
           garantías del RGPD.{" "}
@@ -240,7 +218,7 @@ export function SocialRunForm() {
           disabled={isPending}
           className="w-full rounded-sm bg-[var(--pine)] px-6 py-3 text-sm font-semibold text-[var(--pine-ink)] transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
         >
-          {isPending ? "Enviando…" : "Apuntarme a la Social Run"}
+          {isPending ? "Enviando…" : "Apuntarme a la Social Run nocturna"}
         </button>
       </div>
     </form>

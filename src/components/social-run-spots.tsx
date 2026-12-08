@@ -1,4 +1,4 @@
-// Contador visual de las 40 plazas: un punto por plaza (relleno = ocupada). Es un componente de servidor: se pinta con el número real
+// Contador visual de las plazas: un punto por plaza (relleno = ocupada). Es un componente de servidor: se pinta con el número real
 // de inscripciones en cada petición.
 import { SOCIAL_RUN, spotsLeft } from "@/lib/social-run";
 
@@ -7,7 +7,7 @@ export function SocialRunSpots({ taken }: { taken: number }) {
   const left = spotsLeft(taken);
   const filled = Math.min(total, Math.max(0, taken));
   const full = left === 0;
-  const lowStock = !full && left <= 8;
+  const lowStock = !full && left <= 5;
 
   return (
     <section
@@ -22,7 +22,7 @@ export function SocialRunSpots({ taken }: { taken: number }) {
               {left}
             </span>
             <span className="text-[15px] text-[var(--text-dim)]">
-              {full ? "plazas · agotadas" : left === 1 ? "plaza libre de 40" : "plazas libres de 40"}
+              {full ? "plazas · agotadas" : left === 1 ? `plaza libre de ${total}` : `plazas libres de ${total}`}
             </span>
           </p>
         </div>
@@ -33,8 +33,8 @@ export function SocialRunSpots({ taken }: { taken: number }) {
         )}
       </div>
 
-      {/* 40 puntos: 10 por fila en móvil y 20 en pantallas anchas. Decorativo: el dato real ya está en el texto de arriba. */}
-      <ul aria-hidden="true" className="mt-5 grid grid-cols-10 gap-x-2 gap-y-2.5 sm:grid-cols-20">
+      {/* Un punto por plaza (25): 5 por fila en móvil y todos en una fila en pantallas anchas. Decorativo: el dato real ya está en el texto de arriba. */}
+      <ul aria-hidden="true" className="mt-5 grid grid-cols-5 gap-x-2 gap-y-2.5 sm:grid-cols-[repeat(25,minmax(0,1fr))] sm:gap-x-1.5">
         {Array.from({ length: total }, (_, i) => (
           <li
             key={i}

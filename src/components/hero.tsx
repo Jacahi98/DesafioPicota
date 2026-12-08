@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { UserPlus } from "lucide-react";
+import { Ticket } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { routeStats } from "@/data/route-track";
 import { Logo } from "@/components/core/logo";
@@ -58,7 +58,7 @@ export function Hero() {
             </motion.h1>
           </div>
 
-          {/* Botón de preinscripción, donde antes iba el párrafo de presentación. Sin el círculo de cuenta atrás que lleva el
+          {/* Botón de inscripción (lleva a /inscripcion, igual que el menú), donde antes iba el párrafo de presentación. Sin el círculo de cuenta atrás que lleva el
               menú: aquí va limpio. */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -67,11 +67,11 @@ export function Hero() {
             className="mt-8 flex justify-center"
           >
             <Link
-              href="/preinscripcion"
+              href="/inscripcion"
               className="inline-flex items-center gap-2 rounded-sm bg-[var(--pine)] px-8 py-3.5 text-base font-semibold uppercase tracking-wider text-[var(--pine-ink)] transition-opacity hover:opacity-90"
             >
-              <UserPlus size={18} className="shrink-0" aria-hidden />
-              Preinscripción
+              <Ticket size={18} className="shrink-0" aria-hidden />
+              Inscripción
             </Link>
           </motion.div>
         </div>

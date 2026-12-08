@@ -4,10 +4,10 @@ import { headers } from "next/headers";
 import { REG_WINDOW_MIN, REG_MAX_PER_IP, REG_MIN_FILL_MS } from "@/lib/registration";
 import { clientIp } from "@/lib/client-ip";
 import { tooManyAttempts, recordAttempt } from "@/lib/rate-limit";
-import { SOCIAL_RUN, generateSocialRunReference, socialRunSchema, socialRunVisible } from "@/lib/social-run";
+import { SOCIAL_RUN, SOCIAL_RUN_SEXES, generateSocialRunReference, socialRunSchema, socialRunVisible } from "@/lib/social-run";
 import { countSocialRunRegistrations, insertSocialRunIfRoom } from "@/lib/social-run-db";
 import { uniqueViolationOf } from "@/lib/register-db";
-import { sendSocialRunConfirmationEmail } from "@/lib/social-run-email";
+import { sendSocialRunConfirmationEmail, sendSocialRunOrganizerEmail } from "@/lib/social-run-email";
 
 export type SocialRunState =
   | { status: "idle" }
@@ -48,8 +48,7 @@ export async function registerSocialRunAction(_prev: SocialRunState, formData: F
     lastName: formData.get("lastName"),
     email: formData.get("email"),
     phone: formData.get("phone"),
-    emergencyPhone: formData.get("emergencyPhone") ?? "",
-    pace: formData.get("pace"),
+    sex: formData.get("sex"),
     adult: formData.get("adult") === "on",
     riskConsent: formData.get("riskConsent") === "on",
     privacyConsent: formData.get("privacyConsent") === "on",
@@ -64,7 +63,7 @@ export async function registerSocialRunAction(_prev: SocialRunState, formData: F
   }
   const data = parsed.data;
 
-  // 6) Alta atómica con aforo (40) y correo único.
+  // 6) Alta atómica con aforo (SOCIAL_RUN.capacity) y correo único.
   let reference = "";
   let inserted = false;
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -91,7 +90,7 @@ export async function registerSocialRunAction(_prev: SocialRunState, formData: F
     } catch {
       soldOut = false;
     }
-    return { status: "error", formError: soldOut ? "Las 40 plazas de la Social Run están agotadas." : NEUTRAL_ERROR };
+    return { status: "error", formError: soldOut ? `Las ${SOCIAL_RUN.capacity} plazas de la Social Run nocturna están agotadas.` : NEUTRAL_ERROR };
   }
 
   const emailSent = await sendSocialRunConfirmationEmail({
@@ -99,9 +98,24 @@ export async function registerSocialRunAction(_prev: SocialRunState, formData: F
     firstName: data.firstName,
     lastName: data.lastName,
     phone: data.phone,
-    emergencyPhone: data.emergencyPhone,
-    pace: data.pace,
     reference,
+  });
+
+  // Aviso a la organización (mejor esfuerzo): plazas ocupadas ya con esta inscripción incluida. Nunca hace fallar el alta.
+  let taken = 0;
+  try {
+    taken = await countSocialRunRegistrations();
+  } catch {
+    taken = 0;
+  }
+  await sendSocialRunOrganizerEmail({
+    to: data.email,
+    firstName: data.firstName,
+    lastName: data.lastName,
+    phone: data.phone,
+    reference,
+    sexLabel: SOCIAL_RUN_SEXES[data.sex],
+    taken,
   });
 
   return { status: "success", reference, firstName: data.firstName, email: data.email, emailSent };

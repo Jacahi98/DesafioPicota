@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { desc, eq, getTableColumns, isNull } from "drizzle-orm";
 import { getDb } from "@/db";
 import { registrations, adminPatternConfig, socialRunRegistrations } from "@/db/schema";
-import { SOCIAL_RUN_PACES, socialRunVisible, type SocialRunPace } from "@/lib/social-run";
+import { SOCIAL_RUN_SEXES, socialRunVisible, type SocialRunSex } from "@/lib/social-run";
 import { isValidSession, isValidPatternGate, adminLabel, ADMIN_COOKIE, PATTERN_GATE_COOKIE } from "@/lib/admin-auth";
 import { MODALITIES, formatPrice, needsGuardianConsent } from "@/lib/registration";
 import { REGISTRATION_OPENS_AT, REGISTRATION_DEADLINE } from "@/lib/registration-window";
@@ -158,9 +158,7 @@ export default async function AdminPage({
         lastName: r.lastName,
         email: r.email,
         phone: r.phone,
-        emergencyPhone: r.emergencyPhone,
-        pace: r.pace,
-        paceLabel: r.pace in SOCIAL_RUN_PACES ? SOCIAL_RUN_PACES[r.pace as SocialRunPace].label : r.pace,
+        sexLabel: r.sex && r.sex in SOCIAL_RUN_SEXES ? SOCIAL_RUN_SEXES[r.sex as SocialRunSex] : "—",
         reference: r.reference,
       }));
     } catch {

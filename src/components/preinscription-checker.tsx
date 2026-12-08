@@ -19,7 +19,7 @@ export function PreinscriptionChecker() {
         Comprueba tu preinscripción
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-[var(--text-dim)]">
-        Escribe tu localizador, el mismo que tendrás que usar en la inscripción del 13 o 14 de enero, y te diremos si estás preinscrito.
+        Usa tu localizador.
       </p>
 
       <form action={formAction} className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start">

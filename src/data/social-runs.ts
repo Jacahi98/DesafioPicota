@@ -1,0 +1,28 @@
+// Tarjetas de la página «Social Runs» (/social-runs).
+//
+// DISEÑO: de momento solo existe UNA Social Run real (la de src/lib/social-run.ts, con su formulario en /social-run). Las demás son
+// tarjetas de EJEMPLO para ver cómo quedará la lista con varias: llevan `example: true`, se pintan con borde discontinuo y la
+// etiqueta «Ejemplo» y no enlazan a nada. Cuando haya más Social Runs reales hará falta una tabla propia (cada una con su aforo y su
+// formulario); hoy las inscripciones no distinguen de qué Social Run son.
+
+export type SocialRunCardData = {
+  id: string;
+  title: string;
+  // Día en formato AAAA-MM-DD (hora de Madrid), o null si aún no hay fecha.
+  dateISO: string | null;
+  time: string | null; // "17:15"
+  place: string | null;
+  capacity: number;
+  taken: number;
+  // Ruta del detalle y del formulario; null en los ejemplos.
+  href: string | null;
+  // Imagen de portada (en /public); sin ella se pinta un fondo con un pin. Los ejemplos usan otros recortes del satélite de la web.
+  cover: string | null;
+  example: boolean;
+};
+
+export const EXAMPLE_RUNS: SocialRunCardData[] = [
+  { id: "ejemplo-picota", title: "Social Run de la Picota", dateISO: null, time: null, place: null, capacity: 30, taken: 0, href: null, cover: "/social-run-ejemplo-picota.webp", example: true },
+  { id: "ejemplo-reyes", title: "Social Run de Reyes", dateISO: "2027-01-09", time: "11:00", place: "Lugar por confirmar", capacity: 30, taken: 26, href: null, cover: "/social-run-ejemplo-reyes.webp", example: true },
+  { id: "ejemplo-san-valentin", title: "Social Run de San Valentín", dateISO: "2027-02-14", time: "10:30", place: "Lugar por confirmar", capacity: 20, taken: 20, href: null, cover: "/social-run-ejemplo-san-valentin.webp", example: true },
+];

@@ -101,8 +101,9 @@ const nextConfig: NextConfig = {
   // preinscripción (y a su página de confirmación).
   async redirects() {
     return [
-      { source: "/inscripcion", destination: "/preinscripcion", permanent: true },
-      { source: "/inscripcion/:path*", destination: "/preinscripcion/:path*", permanent: true },
+      // /inscripcion (sola) ya es una página real: la explicación de las inscripciones. Solo se redirigen sus
+      // subrutas (:path+ exige al menos un tramo), que son los enlaces antiguos a la confirmación.
+      { source: "/inscripcion/:path+", destination: "/preinscripcion/:path+", permanent: true },
       { source: "/prereserva", destination: "/preinscripcion", permanent: true },
       { source: "/prereserva/:path*", destination: "/preinscripcion/:path*", permanent: true },
     ];

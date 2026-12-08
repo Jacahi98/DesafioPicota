@@ -60,7 +60,7 @@ export const registrations = pgTable("registrations", {
 export type Registration = typeof registrations.$inferSelect;
 export type NewRegistration = typeof registrations.$inferInsert;
 
-// Social Run (fin de semana del 15 de enero de 2027): inscripciones aparte de las de la carrera, con su propio aforo (40).
+// Social Run (domingo 20 de diciembre de 2026): inscripciones aparte de las de la carrera, con su propio aforo (25, ver SOCIAL_RUN.capacity).
 // Creada a mano (ver docs/db/2026-12-social-run.sql). Una fila con deleted_at no cuenta para plazas ni para el correo repetido.
 export const socialRunRegistrations = pgTable("social_run_registrations", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -70,9 +70,8 @@ export const socialRunRegistrations = pgTable("social_run_registrations", {
   lastName: text("last_name").notNull(),
   email: text("email").notNull(),
   phone: text("phone").notNull(),
-  emergencyPhone: text("emergency_phone").notNull(),
-  // "tranquilo" | "medio" | "alegre": para formar los grupos.
-  pace: text("pace").notNull(),
+  // "mujer" | "hombre" | "no_indica". Sin NOT NULL: las inscripciones anteriores a este campo no lo tienen.
+  sex: text("sex"),
 
   reference: text("reference").notNull().unique(),
   privacyConsentAt: timestamp("privacy_consent_at", { withTimezone: true }).notNull(),

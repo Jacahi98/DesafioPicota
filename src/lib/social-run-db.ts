@@ -36,11 +36,11 @@ export function socialRunLockSql() {
 export function socialRunInsertSql(data: SocialRunInput, reference: string, capacity: number) {
   return sql`
       INSERT INTO social_run_registrations (
-        first_name, last_name, email, phone, emergency_phone, pace, reference, privacy_consent_at, risk_consent_at
+        first_name, last_name, email, phone, sex, reference, privacy_consent_at, risk_consent_at
       )
       SELECT
         ${data.firstName}::text, ${data.lastName}::text, ${data.email}::text, ${data.phone}::text,
-        ${data.emergencyPhone}::text, ${data.pace}::text, ${reference}::text, now(), now()
+        ${data.sex}::text, ${reference}::text, now(), now()
       WHERE (SELECT count(*) FROM social_run_registrations WHERE deleted_at IS NULL) < ${capacity}::integer
         AND NOT EXISTS (
           SELECT 1 FROM social_run_registrations WHERE email = ${data.email}::text AND deleted_at IS NULL

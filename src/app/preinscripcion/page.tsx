@@ -5,7 +5,7 @@ import { BackHome } from "@/components/back-home";
 import { RegistrationForm } from "@/components/registration-form";
 import { RegistrationClock } from "@/components/registration-clock";
 import { PreinscriptionChecker } from "@/components/preinscription-checker";
-import { InscriptionFormat } from "@/components/inscription-format";
+import { InscriptionTabs } from "@/components/inscription-tabs";
 import {
   isRegistrationOpen,
   registrationPhase,
@@ -60,6 +60,7 @@ export default async function PreinscripcionPage() {
       <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-14 sm:px-8 sm:py-20">
         <BackHome />
         <h1 className="mt-6 text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">Preinscripción</h1>
+        <InscriptionTabs current="preinscripcion" />
         {closed && (
           <div
             role="status"
@@ -68,6 +69,11 @@ export default async function PreinscripcionPage() {
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-rose)]">Plazo terminado</span>
             <span className="text-[15px] text-[var(--ink)]">La preinscripción ya está cerrada. ¡Gracias a todas las personas que os habéis apuntado!</span>
           </div>
+        )}
+        {closed && (
+          <p className={NOTICE_CLASS}>
+            <strong className="text-[var(--ink)]">El 13 de enero se abrirán las inscripciones</strong> para las personas preinscritas.
+          </p>
         )}
         {!REGISTRATION_ENABLED ? (
           <>
@@ -96,7 +102,6 @@ export default async function PreinscripcionPage() {
             )}
 
             <PreinscriptionChecker />
-            <InscriptionFormat />
 
             {closed ? null : !open ? (
               <>

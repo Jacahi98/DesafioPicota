@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, Gauge, MapPin, Users } from "lucide-react";
+import { ArrowLeft, CalendarDays, MapPin } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { BackHome } from "@/components/back-home";
+import { InscriptionTabs } from "@/components/inscription-tabs";
 import { SocialRunForm } from "@/components/social-run-form";
 import { SocialRunSpots } from "@/components/social-run-spots";
+import { SocialRunMap } from "@/components/social-run-map";
 import { SOCIAL_RUN, socialRunVisible, spotsLeft } from "@/lib/social-run";
 import { countSocialRunRegistrations } from "@/lib/social-run-db";
 
 export const metadata: Metadata = {
-  title: "Social Run | Desafío Picota",
-  description: "Salida para correr juntos el fin de semana del 15 de enero. 40 plazas.",
+  title: "Social Run nocturna | Desafío Picota",
+  description: "Salida nocturna para correr juntos el domingo 20 de diciembre. 25 plazas.",
   alternates: { canonical: "/social-run" },
 };
 
@@ -19,10 +22,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const FACTS = [
-  { icon: CalendarDays, label: "Cuándo", value: SOCIAL_RUN.when },
-  { icon: MapPin, label: "Dónde", value: SOCIAL_RUN.where, note: SOCIAL_RUN.whereNote },
-  { icon: Gauge, label: "Ritmo", value: "Para todos los niveles", note: "Eliges el tuyo al apuntarte y formamos los grupos." },
-  { icon: Users, label: "Plazas", value: `${SOCIAL_RUN.capacity} personas` },
+  { icon: CalendarDays, label: "Cuándo", value: SOCIAL_RUN.whenShort },
+  { icon: MapPin, label: "Dónde", value: SOCIAL_RUN.where },
 ] as const;
 
 export default async function SocialRunPage({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
@@ -48,12 +49,13 @@ export default async function SocialRunPage({ searchParams }: { searchParams: Pr
       <Header />
       <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-14 sm:px-8 sm:py-20">
         <BackHome />
+        <InscriptionTabs current="social-runs" />
+        <Link href="/social-runs" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--pine)] transition-colors hover:text-[var(--accent-rose)]">
+          <ArrowLeft size={14} aria-hidden="true" /> Todas las Social Runs
+        </Link>
 
-        <p className="mt-8 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-rose)]">
-          Fin de semana del 15 de enero
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--ink)] sm:text-5xl">
-          Social Run
+        <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--ink)] sm:text-5xl">
+          Social Run nocturna
         </h1>
 
         <dl className="mt-9 grid gap-3 sm:grid-cols-2">
@@ -67,7 +69,6 @@ export default async function SocialRunPage({ searchParams }: { searchParams: Pr
                 <div className="min-w-0">
                   <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--sea)]">{f.label}</dt>
                   <dd className="mt-0.5 text-[15px] font-semibold leading-snug text-[var(--ink)]">{f.value}</dd>
-                  {"note" in f && <dd className="mt-1 text-[13px] leading-snug text-[var(--text-dim)]">{f.note}</dd>}
                 </div>
               </div>
             );
@@ -75,17 +76,21 @@ export default async function SocialRunPage({ searchParams }: { searchParams: Pr
         </dl>
 
         <div className="mt-6">
+          <SocialRunMap />
+        </div>
+
+        <div className="mt-6">
           <SocialRunSpots taken={taken} />
         </div>
 
         <div className="mt-10">
-          <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">Apúntate</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">{soldOut ? "Completo" : "Apúntate"}</h2>
           {soldOut ? (
             <p
               role="status"
               className="mt-4 rounded-sm border-2 border-[var(--accent-rose)] bg-[var(--paper-raised)] px-5 py-4 text-[15px] text-[var(--ink)]"
             >
-              Las {SOCIAL_RUN.capacity} plazas de la Social Run están agotadas. ¡Gracias a todo el mundo que se ha apuntado!
+              La Social Run nocturna está completa: las {SOCIAL_RUN.capacity} plazas están ocupadas. ¡Gracias a todo el mundo que se ha apuntado!
             </p>
           ) : (
             <>

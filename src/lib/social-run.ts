@@ -1,17 +1,17 @@
 import { z } from "zod";
 
-// SOCIAL RUN (fin de semana del 15 de enero de 2027). Todo lo suyo vive aparte de la carrera: su propia página
+// SOCIAL RUN (domingo 20 de diciembre de 2026). Todo lo suyo vive aparte de la carrera: su propia página
 // (/social-run), su propia tabla (social_run_registrations) y su propio aforo.
 //
 // Este módulo NO importa nada con alias "@/" a propósito: así se prueba suelto con
 //   node --experimental-strip-types --test src/lib/social-run.test.ts
 
-// INTERRUPTOR DE VISIBILIDAD (decisión de Javier, 2026-12-01: de momento oculta).
+// INTERRUPTOR DE VISIBILIDAD (decisión de Javier: oculta desde 2026-12-01; PÚBLICA desde la v0.18.0, 2026-12-08).
 //  false → la página /social-run responde 404, no hay enlace en el menú, no sale en el mapa del sitio y el
 //          formulario rechaza cualquier envío en el servidor, aunque alguien llame a la acción directamente.
 //  true  → la página, el enlace y el formulario quedan públicos.
 // Para publicarla: ponerlo en true, subir la versión y desplegar.
-export const SOCIAL_RUN_VISIBLE = false;
+export const SOCIAL_RUN_VISIBLE = true;
 
 // Solo para VERLA en local sin publicarla: con SOCIAL_RUN_PREVIEW=1 en .env.local (y solo fuera de producción) la página se ve
 // aunque el interruptor esté en false. En producción esta variable no hace nada.
@@ -22,21 +22,33 @@ export function socialRunVisible(): boolean {
 
 // Datos del evento. Lo que aún no está decidido se dice tal cual ("por confirmar"), no se inventa.
 export const SOCIAL_RUN = {
-  name: "Social Run",
+  name: "Social Run nocturna",
   // Tope de personas (decisión de Javier): la plaza 41 se rechaza en el servidor.
-  capacity: 40,
-  when: "Fin de semana del 15 de enero de 2027",
-  where: "Liencres, Cantabria",
-  whereNote: "Hora y punto de encuentro: te los confirmamos por correo.",
+  capacity: 25,
+  when: "Domingo 20 de diciembre de 2026, a las 17:15",
+  // Versión corta para la tarjeta de la página.
+  whenShort: "Domingo 20 de diciembre, 17:15",
+  where: "De Rosa Obrador, Liencres",
+  whereNote: "Nos vemos en De Rosa Obrador.",
+  // Local de salida (Google Maps: De Rosa Obrador). Las coordenadas son las del propio marcador de Google.
+  place: {
+    name: "De Rosa Obrador",
+    address: "Bo. Salas, 8, 39120 Liencres, Cantabria",
+    lat: 43.4598988,
+    lng: -3.9287935,
+    // Enlace a la ficha del local (vista satélite, con el identificador de Google). Sin el parámetro de seguimiento (?entry=…&g_ep=…).
+    mapsUrl:
+      "https://www.google.com/maps/place/De+Rosa+Obrador/@43.4598988,-3.9313684,674m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd494706626b0d67:0x84fef55337a158d9!8m2!3d43.4598988!4d-3.9287935!16s%2Fg%2F11vx69fjwg",
+  },
 } as const;
 
-// Ritmo con el que se quiere correr: sirve para formar los grupos.
-export const SOCIAL_RUN_PACES = {
-  tranquilo: { label: "Tranquilo", hint: "Para ir charlando" },
-  medio: { label: "Medio", hint: "Ritmo cómodo y constante" },
-  alegre: { label: "Alegre", hint: "Con ganas de apretar un poco" },
+// Sexo (dato voluntario y con opción de no indicarlo).
+export const SOCIAL_RUN_SEXES = {
+  mujer: "Mujer",
+  hombre: "Hombre",
+  no_indica: "Prefiero no decirlo",
 } as const;
-export type SocialRunPace = keyof typeof SOCIAL_RUN_PACES;
+export type SocialRunSex = keyof typeof SOCIAL_RUN_SEXES;
 
 const PHONE = /^[679][0-9]{8}$/;
 
@@ -46,12 +58,7 @@ export const socialRunSchema = z.object({
   // Se guarda siempre en minúsculas: es lo que se compara para no apuntar dos veces a la misma persona.
   email: z.string().trim().toLowerCase().email("Email no válido").max(200),
   phone: z.string().trim().regex(PHONE, "Teléfono no válido (9 dígitos)"),
-  emergencyPhone: z
-    .string()
-    .trim()
-    .min(1, "Falta el teléfono de emergencia")
-    .regex(PHONE, "Teléfono de emergencia no válido (9 dígitos)"),
-  pace: z.enum(["tranquilo", "medio", "alegre"], { message: "Elige tu ritmo" }),
+  sex: z.enum(["mujer", "hombre", "no_indica"], { message: "Elige una opción" }),
   adult: z.literal(true, { message: "Hay que ser mayor de edad para apuntarse" }),
   riskConsent: z.literal(true, { message: "Hay que aceptar esta casilla para participar" }),
   privacyConsent: z.literal(true, { message: "Hay que aceptar la política de privacidad" }),

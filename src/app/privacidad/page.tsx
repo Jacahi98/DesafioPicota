@@ -150,14 +150,12 @@ export default function PrivacidadPage() {
           {socialRunVisible() && (
             <Section title="Social Run">
               <p>
-                Si te apuntas a la Social Run ({SOCIAL_RUN.when}), tratamos únicamente tu nombre y apellidos, email, teléfono,
-                el teléfono de una persona de contacto para emergencias y el ritmo que prefieres, junto con la confirmación de que
-                eres mayor de edad y de que participas voluntariamente.
+                Si te apuntas a la Social Run nocturna ({SOCIAL_RUN.when}), tratamos únicamente tu nombre y apellidos, email, teléfono y sexo,
+                junto con la confirmación de que eres mayor de edad y de que participas voluntariamente.
               </p>
               <p>
-                Los usamos para gestionar tu plaza (hay {SOCIAL_RUN.capacity}), formar los grupos por ritmo, avisarte y atender una
-                emergencia durante la salida. La base jurídica es tu consentimiento (art. 6.1.a RGPD) y, para el teléfono de
-                emergencia, el interés vital (art. 6.1.d). Se conservan mientras dure la gestión de la salida y después se suprimen.
+                Los usamos para gestionar tu plaza (hay {SOCIAL_RUN.capacity}) y avisarte.
+                La base jurídica es tu consentimiento (art. 6.1.a RGPD). Se conservan mientras dure la gestión de la salida y después se suprimen.
                 Puedes ejercer tus derechos escribiendo a <Mail />.
               </p>
             </Section>

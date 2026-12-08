@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { releaseSocialRunSpotAction } from "@/app/panel/actions";
 
-// Pestaña «social run» del panel: quién está apuntado (de las 40 plazas), cuántos por ritmo, buscador, exportación a CSV y liberar plaza.
+// Pestaña «social run» del panel: quién está apuntado (de las plazas del aforo), buscador, exportación a CSV y liberar plaza.
 // Solo se monta si la Social Run es visible (ver lib/social-run.ts): oculta = el panel ni la menciona.
 
 export type SocialRunRow = {
@@ -13,9 +13,7 @@ export type SocialRunRow = {
   lastName: string;
   email: string;
   phone: string;
-  emergencyPhone: string;
-  pace: string;
-  paceLabel: string;
+  sexLabel: string;
   reference: string;
 };
 
@@ -25,9 +23,9 @@ const when = (iso: string) =>
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 function csvOf(rows: SocialRunRow[]) {
-  const head = ["fecha", "nombre", "apellidos", "email", "telefono", "telefono_emergencia", "ritmo", "localizador"];
+  const head = ["fecha", "nombre", "apellidos", "email", "telefono", "sexo", "localizador"];
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const lines = rows.map((r) => [when(r.createdAt), r.firstName, r.lastName, r.email, r.phone, r.emergencyPhone, r.paceLabel, r.reference].map(esc).join(","));
+  const lines = rows.map((r) => [when(r.createdAt), r.firstName, r.lastName, r.email, r.phone, r.sexLabel, r.reference].map(esc).join(","));
   return "﻿" + [head.join(","), ...lines].join("\r\n");
 }
 
@@ -72,12 +70,6 @@ export function SocialRunPanel({ rows, capacity }: { rows: SocialRunRow[]; capac
     return rows.filter((r) => norm(`${r.firstName} ${r.lastName} ${r.email} ${r.phone} ${r.reference}`).includes(t));
   }, [rows, q]);
 
-  const byPace = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const r of rows) m.set(r.paceLabel, (m.get(r.paceLabel) ?? 0) + 1);
-    return [...m.entries()].sort((a, b) => b[1] - a[1]);
-  }, [rows]);
-  const max = Math.max(1, ...byPace.map(([, n]) => n));
   const left = Math.max(0, capacity - rows.length);
 
   return (
@@ -95,22 +87,6 @@ export function SocialRunPanel({ rows, capacity }: { rows: SocialRunRow[]; capac
         ))}
       </div>
 
-      {byPace.length > 0 && (
-        <section className="rounded-sm border border-[var(--border)] bg-[var(--paper-raised)] px-4 py-3">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--sea)]">por ritmo</p>
-          <ul className="flex flex-col gap-1.5 text-sm">
-            {byPace.map(([label, n]) => (
-              <li key={label} className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-3">
-                <span className="text-[var(--text-dim)]">{label}</span>
-                <span className="h-2 rounded-full bg-[var(--paper-sunken)]">
-                  <span className="block h-2 rounded-full bg-[var(--pine)]" style={{ width: `${(n / max) * 100}%` }} />
-                </span>
-                <span className="text-right tabular-nums text-[var(--ink)]">{n}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       <div className="flex flex-wrap items-center gap-3">
         <input
@@ -143,10 +119,7 @@ export function SocialRunPanel({ rows, capacity }: { rows: SocialRunRow[]; capac
             <li key={r.id} className="rounded-sm border border-[var(--border)] bg-[var(--paper-raised)] px-4 py-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <p className="text-[15px] font-semibold text-[var(--ink)]">
-                  {r.firstName} {r.lastName}{" "}
-                  <span className="ml-1 inline-block rounded-sm border border-[var(--sea)] px-1.5 py-px align-middle text-[10px] font-semibold uppercase leading-snug tracking-wider text-[var(--sea)]">
-                    {r.paceLabel}
-                  </span>
+                  {r.firstName} {r.lastName}
                 </p>
                 <p className="text-xs text-[var(--text-faint)]">
                   {r.reference} · {when(r.createdAt)}
@@ -161,8 +134,8 @@ export function SocialRunPanel({ rows, capacity }: { rows: SocialRunRow[]; capac
                 </dd>
                 <dt className="text-[var(--text-faint)]">teléfono</dt>
                 <dd className="text-[var(--ink)]">{r.phone}</dd>
-                <dt className="text-[var(--text-faint)]">emergencia</dt>
-                <dd className="text-[var(--ink)]">{r.emergencyPhone}</dd>
+                <dt className="text-[var(--text-faint)]">sexo</dt>
+                <dd className="text-[var(--ink)]">{r.sexLabel}</dd>
               </dl>
               <div className="mt-2">
                 <ReleaseButton id={r.id} name={`${r.firstName} ${r.lastName}`} />

@@ -13,9 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
   ];
+  pages.push({ url: "https://desafiopicota.com/inscripcion", lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 });
   // La Social Run solo sale en el mapa del sitio cuando es pública (oculta = no existe).
   if (socialRunVisible()) {
-    pages.push({ url: "https://desafiopicota.com/social-run", lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 });
+    pages.push({ url: "https://desafiopicota.com/social-runs", lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 });
+    pages.push({ url: "https://desafiopicota.com/social-run", lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 });
   }
   return pages;
 }

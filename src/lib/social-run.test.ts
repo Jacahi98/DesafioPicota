@@ -16,36 +16,31 @@ const valido = {
   lastName: "Pérez Ruiz",
   email: "  ANA@Example.COM ",
   phone: "600123456",
-  emergencyPhone: "699888777",
-  pace: "medio",
   adult: true,
+  sex: "mujer",
   riskConsent: true,
   privacyConsent: true,
 };
 
-test("el aforo es de 40 personas", () => {
-  assert.equal(SOCIAL_RUN.capacity, 40);
-  assert.equal(spotsLeft(0), 40);
-  assert.equal(spotsLeft(39), 1);
-  assert.equal(spotsLeft(40), 0);
+test("el aforo es de 25 personas", () => {
+  assert.equal(SOCIAL_RUN.capacity, 25);
+  assert.equal(spotsLeft(0), 25);
+  assert.equal(spotsLeft(24), 1);
+  assert.equal(spotsLeft(25), 0);
   assert.equal(spotsLeft(55), 0); // nunca negativo
 });
 
-test("por defecto la página está oculta", () => {
-  assert.equal(SOCIAL_RUN_VISIBLE, false);
+test("la Social Run es pública (interruptor activado en la v0.18.0)", () => {
+  assert.equal(SOCIAL_RUN_VISIBLE, true);
 });
 
-test("socialRunVisible: oculta salvo vista previa en local", () => {
+test("socialRunVisible: con el interruptor activado es visible siempre, con o sin vista previa", () => {
   const antes = { ...process.env };
   try {
     delete process.env.SOCIAL_RUN_PREVIEW;
-    assert.equal(socialRunVisible(), false);
-    (process.env as Record<string, string>).NODE_ENV = "development";
-    process.env.SOCIAL_RUN_PREVIEW = "1";
     assert.equal(socialRunVisible(), true);
-    // en producción la variable no sirve de nada
     (process.env as Record<string, string>).NODE_ENV = "production";
-    assert.equal(socialRunVisible(), false);
+    assert.equal(socialRunVisible(), true);
   } finally {
     for (const k of ["NODE_ENV", "SOCIAL_RUN_PREVIEW"]) {
       if (antes[k] === undefined) delete process.env[k];
@@ -68,8 +63,7 @@ test("validación: cada campo obligatorio falla con su mensaje", () => {
     [{ email: "no-es-un-correo" }, "email"],
     [{ phone: "12345" }, "phone"],
     [{ phone: "512345678" }, "phone"], // tiene que empezar por 6, 7 o 9
-    [{ emergencyPhone: "" }, "emergencyPhone"],
-    [{ pace: "rapidisimo" }, "pace"],
+    [{ sex: "otro" }, "sex"],
     [{ adult: false }, "adult"],
     [{ riskConsent: false }, "riskConsent"],
     [{ privacyConsent: false }, "privacyConsent"],
