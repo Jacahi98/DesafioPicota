@@ -42,6 +42,7 @@ export default async function SocialRunsPage() {
     href: "/social-run",
     cover: "/social-run-mapa-liencres.webp",
     example: false,
+    partners: SOCIAL_RUN.partners.map((p) => p.name),
     opensLabel: socialRunOpen() ? null : SOCIAL_RUN_OPENS_SHORT,
   };
   const runs = [real, ...EXAMPLE_RUNS];

@@ -29,6 +29,12 @@ export const SOCIAL_RUN = {
   // Versión corta para la tarjeta de la página.
   whenShort: "Domingo 20 de diciembre, 17:15",
   where: "De Rosa Obrador, Liencres",
+  // Con quién se hace (como en el cartel). Logos recortados del cartel y con el fondo quitado: si llegan los originales, basta con
+  // sustituir los dos .webp de /public (si se mantiene el nombre, ojo con la caché del navegador) y ajustar la altura en imgClass.
+  partners: [
+    { name: "Avista", logo: "/logo-avista.webp", width: 259, height: 120, imgClass: "h-16" },
+    { name: "Jenduda", logo: "/logo-jenduda-montana.webp", width: 283, height: 127, imgClass: "h-20" },
+  ],
   whereNote: "Nos vemos en De Rosa Obrador.",
   // Local de salida (Google Maps: De Rosa Obrador). Las coordenadas son las del propio marcador de Google.
   place: {

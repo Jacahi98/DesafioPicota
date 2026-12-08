@@ -9,6 +9,7 @@ import { InscriptionTabs } from "@/components/inscription-tabs";
 import { SocialRunForm } from "@/components/social-run-form";
 import { SocialRunSpots } from "@/components/social-run-spots";
 import { SocialRunMap } from "@/components/social-run-map";
+import { SocialRunPartners } from "@/components/social-run-partners";
 import { SOCIAL_RUN, SOCIAL_RUN_OPENS_LABEL, socialRunOpen, socialRunVisible, spotsLeft } from "@/lib/social-run";
 import { countSocialRunRegistrations } from "@/lib/social-run-db";
 
@@ -58,6 +59,8 @@ export default async function SocialRunPage({ searchParams }: { searchParams: Pr
         <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--ink)] sm:text-5xl">
           Night Social Run
         </h1>
+
+        <SocialRunPartners />
 
         <dl className="mt-9 grid gap-3 sm:grid-cols-2">
           {FACTS.map((f) => {

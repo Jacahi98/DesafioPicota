@@ -7,6 +7,8 @@
 
 export type SocialRunCardData = {
   id: string;
+  // Con quién se organiza (nombres), para la línea «con X y Y» bajo el título.
+  partners?: string[];
   // Si las inscripciones aún no han abierto: cuándo abren, en corto (p. ej. «10 dic, 10:00»). La tarjeta se ve pero no deja apuntarse.
   opensLabel?: string | null;
   title: string;

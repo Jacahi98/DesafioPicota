@@ -7,11 +7,11 @@ import type { SocialRunCardData } from "@/data/social-runs";
 
 const TZ = "Europe/Madrid";
 
-// "2026-12-20" -> { day: "20", month: "DIC", weekday: "domingo" } (mediodía para que ninguna zona horaria cambie el día).
+// "2026-12-20" -> { day: "20", month: "DIC" } (mediodía para que ninguna zona horaria cambie el día).
 function dateParts(iso: string) {
   const d = new Date(`${iso}T12:00:00Z`);
   const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("es-ES", { timeZone: TZ, ...o }).format(d);
-  return { day: f({ day: "numeric" }), month: f({ month: "short" }).replace(".", "").toUpperCase(), weekday: f({ weekday: "long" }) };
+  return { day: f({ day: "numeric" }), month: f({ month: "short" }).replace(".", "").toUpperCase() };
 }
 
 type Status = "proximamente" | "abierta" | "ultimas" | "completa";
@@ -86,7 +86,7 @@ export function SocialRunCard({ run }: { run: SocialRunCardData }) {
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--text-faint)]">Ejemplo de diseño</p>
           )}
           <h2 className="mt-0.5 text-xl font-semibold leading-tight tracking-tight text-[var(--ink)]">{run.title}</h2>
-          {date && <p className="mt-1 text-sm capitalize text-[var(--text-dim)]">{date.weekday}</p>}
+          {run.partners && run.partners.length > 0 && <p className="mt-0.5 text-sm text-[var(--text-faint)]">con {run.partners.join(" y ")}</p>}
         </div>
 
         <ul className="flex flex-col gap-2 text-[15px] text-[var(--ink)]">
