@@ -8,7 +8,6 @@ import { BackHome } from "@/components/back-home";
 import { InscriptionTabs } from "@/components/inscription-tabs";
 import { SocialRunForm } from "@/components/social-run-form";
 import { SocialRunSpots } from "@/components/social-run-spots";
-import { SocialRunMap } from "@/components/social-run-map";
 import { SocialRunPartners } from "@/components/social-run-partners";
 import { SOCIAL_RUN, SOCIAL_RUN_OPENS_LABEL, socialRunOpen, socialRunVisible, spotsLeft } from "@/lib/social-run";
 import { countSocialRunRegistrations } from "@/lib/social-run-db";
@@ -78,10 +77,6 @@ export default async function SocialRunPage({ searchParams }: { searchParams: Pr
             );
           })}
         </dl>
-
-        <div className="mt-6">
-          <SocialRunMap />
-        </div>
 
         <div className="mt-6">
           <SocialRunSpots taken={taken} />

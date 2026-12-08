@@ -28,23 +28,17 @@ export const SOCIAL_RUN = {
   when: "Domingo 20 de diciembre de 2026, a las 17:15",
   // Versión corta para la tarjeta de la página.
   whenShort: "Domingo 20 de diciembre, 17:15",
-  where: "De Rosa Obrador, Liencres",
+  where: "Plaza de Liencres",
   // Con quién se hace (como en el cartel). Logos recortados del cartel y con el fondo quitado: si llegan los originales, basta con
   // sustituir los dos .webp de /public (si se mantiene el nombre, ojo con la caché del navegador) y ajustar la altura en imgClass.
   partners: [
     { name: "Avista", logo: "/logo-avista.webp", width: 259, height: 120, imgClass: "h-16" },
     { name: "Jenduda", logo: "/logo-jenduda-montana.webp", width: 283, height: 127, imgClass: "h-20" },
   ],
-  whereNote: "Nos vemos en De Rosa Obrador.",
-  // Local de salida (Google Maps: De Rosa Obrador). Las coordenadas son las del propio marcador de Google.
+  whereNote: "Nos vemos en la Plaza de Liencres.",
+  // Punto de encuentro. Sin mapa en la página (se quitó): solo el nombre.
   place: {
-    name: "De Rosa Obrador",
-    address: "Bo. Salas, 8, 39120 Liencres, Cantabria",
-    lat: 43.4598988,
-    lng: -3.9287935,
-    // Enlace a la ficha del local (vista satélite, con el identificador de Google). Sin el parámetro de seguimiento (?entry=…&g_ep=…).
-    mapsUrl:
-      "https://www.google.com/maps/place/De+Rosa+Obrador/@43.4598988,-3.9313684,674m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd494706626b0d67:0x84fef55337a158d9!8m2!3d43.4598988!4d-3.9287935!16s%2Fg%2F11vx69fjwg",
+    name: "Plaza de Liencres",
   },
 } as const;
 
