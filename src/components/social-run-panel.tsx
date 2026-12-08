@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { releaseSocialRunSpotAction } from "@/app/panel/actions";
+import { SocialRunCharts } from "@/components/social-run-charts";
 
 // Pestaña «social run» del panel: quién está apuntado (de las plazas del aforo), buscador, exportación a CSV y liberar plaza.
 // Solo se monta si la Social Run es visible (ver lib/social-run.ts): oculta = el panel ni la menciona.
@@ -87,6 +88,7 @@ export function SocialRunPanel({ rows, capacity }: { rows: SocialRunRow[]; capac
         ))}
       </div>
 
+      <SocialRunCharts rows={rows} capacity={capacity} />
 
       <div className="flex flex-wrap items-center gap-3">
         <input
