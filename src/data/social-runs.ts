@@ -1,8 +1,8 @@
 // Tarjetas de la página «Social Runs» (/social-runs).
 //
 // DISEÑO: de momento solo existe UNA Social Run real (la de src/lib/social-run.ts, con su formulario en /social-run). Las demás son
-// tarjetas de EJEMPLO para ver cómo quedará la lista con varias: llevan `example: true`, se pintan con borde discontinuo y la
-// etiqueta «Ejemplo» y no enlazan a nada. Cuando haya más Social Runs reales hará falta una tabla propia (cada una con su aforo y su
+// tarjetas de EJEMPLO para ver cómo quedará la lista con varias: llevan `example: true`: la tarjeta NO pinta ninguno de sus textos (solo formas grises, desenfocadas), para que ni los devtools
+// revelen nada, y no enlazan a nada. Por eso los ids y los ficheros de portada tienen nombres neutros (social-run-mapa-N). Cuando haya más Social Runs reales hará falta una tabla propia (cada una con su aforo y su
 // formulario); hoy las inscripciones no distinguen de qué Social Run son.
 
 export type SocialRunCardData = {
@@ -26,7 +26,7 @@ export type SocialRunCardData = {
 };
 
 export const EXAMPLE_RUNS: SocialRunCardData[] = [
-  { id: "ejemplo-picota", title: "Social Run de la Picota", dateISO: null, time: null, place: null, capacity: 30, taken: 0, href: null, cover: "/social-run-ejemplo-picota.webp", example: true },
-  { id: "ejemplo-reyes", title: "Social Run de Reyes", dateISO: "2027-01-09", time: "11:00", place: "Lugar por confirmar", capacity: 30, taken: 26, href: null, cover: "/social-run-ejemplo-reyes.webp", example: true },
-  { id: "ejemplo-san-valentin", title: "Social Run de San Valentín", dateISO: "2027-02-14", time: "10:30", place: "Lugar por confirmar", capacity: 20, taken: 20, href: null, cover: "/social-run-ejemplo-san-valentin.webp", example: true },
+  { id: "tarjeta-2", title: "Social Run de la Picota", dateISO: null, time: null, place: null, capacity: 30, taken: 0, href: null, cover: "/social-run-mapa-2.webp", example: true },
+  { id: "tarjeta-3", title: "Social Run de Reyes", dateISO: "2027-01-09", time: "11:00", place: "Lugar por confirmar", capacity: 30, taken: 26, href: null, cover: "/social-run-mapa-3.webp", example: true },
+  { id: "tarjeta-4", title: "Social Run de San Valentín", dateISO: "2027-02-14", time: "10:30", place: "Lugar por confirmar", capacity: 20, taken: 20, href: null, cover: "/social-run-mapa-4.webp", example: true },
 ];

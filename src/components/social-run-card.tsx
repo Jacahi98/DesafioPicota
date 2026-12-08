@@ -30,7 +30,37 @@ const CHIP: Record<Status, { label: string; className: string }> = {
   completa: { label: "Completa", className: "border-[var(--accent-rose)] bg-[var(--accent-rose)] text-[var(--paper-raised)]" },
 };
 
+// Tarjeta de DEMO: solo formas, ni una palabra en el HTML (ni título, ni fecha, ni estado, ni «ejemplo»), y la portada con nombre neutro. Así,
+// aunque alguien abra los devtools, no hay nada que leer; el desenfoque es solo un remate visual. Mide lo mismo que una tarjeta real.
+function DemoCard({ cover }: { cover: string | null }) {
+  const bar = "block rounded-full bg-[var(--paper-sunken)]";
+  return (
+    <article aria-hidden="true" inert className="pointer-events-none flex w-full select-none flex-col overflow-hidden rounded-sm border border-dashed border-[var(--text-faint)] bg-[var(--paper-raised)] blur-[10px]">
+      <div className="relative aspect-[16/8] w-full overflow-hidden bg-[var(--paper-sunken)]">
+        {cover && <Image src={cover} alt="" width={760} height={380} sizes="(min-width: 640px) 360px, 100vw" className="h-full w-full scale-125 object-cover object-center blur-2xl" />}
+        <span className="absolute left-4 top-4 h-14 w-14 rounded-sm bg-[var(--paper-raised)] shadow-md" />
+        <span className="absolute right-4 top-4 h-6 w-28 rounded-full bg-[var(--paper-raised)] shadow-sm" />
+      </div>
+      <div className="flex flex-1 flex-col gap-4 px-5 py-5">
+        <span className={`${bar} h-6 w-3/5`} />
+        <div className="flex flex-col gap-3">
+          <span className={`${bar} h-4 w-1/3`} />
+          <span className={`${bar} h-4 w-1/2`} />
+        </div>
+        <div className="mt-auto flex flex-col gap-2">
+          <span className={`${bar} h-3.5 w-2/5`} />
+          <span className={`${bar} h-1.5 w-full`} />
+        </div>
+        <span className="block h-[42px] rounded-sm border border-[var(--border)]" />
+      </div>
+    </article>
+  );
+}
+
 export function SocialRunCard({ run }: { run: SocialRunCardData }) {
+  // Las tarjetas de demo no llevan ningún texto (ver DemoCard). Dejan de serlo con example: false en src/data/social-runs.ts.
+  if (run.example) return <DemoCard cover={run.cover} />;
+
   const status = statusOf(run);
   const chip = CHIP[status];
   const left = Math.max(0, run.capacity - run.taken);
@@ -39,19 +69,11 @@ export function SocialRunCard({ run }: { run: SocialRunCardData }) {
   const canJoin = run.href !== null && (status === "abierta" || status === "ultimas");
 
   return (
-    // Las tarjetas de demo (run.example) se desenfocan enteras para que no se lea ni se vea nada, y quedan fuera del teclado y de los lectores
-    // de pantalla. El desenfoque se quita solo cuando la tarjeta deja de ser de ejemplo (example: false en src/data/social-runs.ts).
-    <article
-      aria-hidden={run.example || undefined}
-      inert={run.example || undefined}
-      className={`flex w-full flex-col overflow-hidden rounded-sm border bg-[var(--paper-raised)] ${
-        run.example ? "pointer-events-none select-none border-dashed border-[var(--text-faint)] blur-[10px]" : "border-[var(--border)]"
-      }`}
-    >
+    <article className="flex w-full flex-col overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--paper-raised)]">
       {/* Portada: el mapa de la salida si lo hay; si no, un fondo suave con un pin. Encima, el calendario y el estado. */}
       <div className="relative aspect-[16/8] w-full overflow-hidden bg-[var(--paper-sunken)]">
         {run.cover ? (
-          <Image src={run.cover} alt="" width={760} height={380} sizes="(min-width: 640px) 360px, 100vw" className={`h-full w-full object-cover object-center ${run.example ? "scale-125 blur-2xl" : ""}`} />
+          <Image src={run.cover} alt="" width={760} height={380} sizes="(min-width: 640px) 360px, 100vw" className="h-full w-full object-cover object-center" />
         ) : (
           <div aria-hidden="true" className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--paper-sunken)] to-[var(--paper-raised)]">
             <MapPin size={44} strokeWidth={1.4} className="text-[var(--text-faint)] opacity-60" />
@@ -82,9 +104,6 @@ export function SocialRunCard({ run }: { run: SocialRunCardData }) {
 
       <div className="flex flex-1 flex-col gap-4 px-5 py-5">
         <div>
-          {run.example && (
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--text-faint)]">Ejemplo de diseño</p>
-          )}
           <h2 className="mt-0.5 text-xl font-semibold leading-tight tracking-tight text-[var(--ink)]">{run.title}</h2>
           {run.partners && run.partners.length > 0 && <p className="mt-0.5 text-sm text-[var(--text-faint)]">con {run.partners.join(" y ")}</p>}
         </div>
