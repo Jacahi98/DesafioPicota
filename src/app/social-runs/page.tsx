@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import { BackHome } from "@/components/back-home";
 import { InscriptionTabs } from "@/components/inscription-tabs";
 import { SocialRunCard } from "@/components/social-run-card";
-import { SOCIAL_RUN, socialRunVisible } from "@/lib/social-run";
+import { SOCIAL_RUN, SOCIAL_RUN_OPENS_SHORT, socialRunOpen, socialRunVisible } from "@/lib/social-run";
 import { countSocialRunRegistrations } from "@/lib/social-run-db";
 import { EXAMPLE_RUNS, type SocialRunCardData } from "@/data/social-runs";
 
@@ -42,6 +42,7 @@ export default async function SocialRunsPage() {
     href: "/social-run",
     cover: "/social-run-mapa-liencres.webp",
     example: false,
+    opensLabel: socialRunOpen() ? null : SOCIAL_RUN_OPENS_SHORT,
   };
   const runs = [real, ...EXAMPLE_RUNS];
 

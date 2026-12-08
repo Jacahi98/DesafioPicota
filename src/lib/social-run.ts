@@ -22,7 +22,7 @@ export function socialRunVisible(): boolean {
 
 // Datos del evento. Lo que aún no está decidido se dice tal cual ("por confirmar"), no se inventa.
 export const SOCIAL_RUN = {
-  name: "Social Run nocturna",
+  name: "Night Social Run",
   // Tope de personas (decisión de Javier): la plaza 41 se rechaza en el servidor.
   capacity: 25,
   when: "Domingo 20 de diciembre de 2026, a las 17:15",
@@ -41,6 +41,17 @@ export const SOCIAL_RUN = {
       "https://www.google.com/maps/place/De+Rosa+Obrador/@43.4598988,-3.9313684,674m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd494706626b0d67:0x84fef55337a158d9!8m2!3d43.4598988!4d-3.9287935!16s%2Fg%2F11vx69fjwg",
   },
 } as const;
+
+// APERTURA DE INSCRIPCIONES (cartel: 10 de diciembre a las 10:00, hora de Madrid; en invierno es UTC+1). Hasta entonces la página y la tarjeta se
+// ven, pero no se puede apuntar nadie: lo comprueba el servidor (registerSocialRunAction), no solo la página. Las páginas se calculan en
+// cada visita, así que a las 10:00 se abre sola, sin desplegar.
+export const SOCIAL_RUN_OPENS_AT = new Date("2026-12-10T10:00:00+01:00");
+export const SOCIAL_RUN_OPENS_LABEL = "jueves 10 de diciembre, a las 10:00";
+// Versión corta para la tarjeta.
+export const SOCIAL_RUN_OPENS_SHORT = "10 dic, 10:00";
+export function socialRunOpen(now: Date = new Date()): boolean {
+  return now.getTime() >= SOCIAL_RUN_OPENS_AT.getTime();
+}
 
 // Sexo (dato voluntario y con opción de no indicarlo).
 export const SOCIAL_RUN_SEXES = {

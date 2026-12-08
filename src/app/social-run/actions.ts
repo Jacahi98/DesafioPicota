@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { REG_WINDOW_MIN, REG_MAX_PER_IP, REG_MIN_FILL_MS } from "@/lib/registration";
 import { clientIp } from "@/lib/client-ip";
 import { tooManyAttempts, recordAttempt } from "@/lib/rate-limit";
-import { SOCIAL_RUN, SOCIAL_RUN_SEXES, generateSocialRunReference, socialRunSchema, socialRunVisible } from "@/lib/social-run";
+import { SOCIAL_RUN, SOCIAL_RUN_OPENS_LABEL, SOCIAL_RUN_SEXES, generateSocialRunReference, socialRunOpen, socialRunSchema, socialRunVisible } from "@/lib/social-run";
 import { countSocialRunRegistrations, insertSocialRunIfRoom } from "@/lib/social-run-db";
 import { uniqueViolationOf } from "@/lib/register-db";
 import { sendSocialRunConfirmationEmail, sendSocialRunOrganizerEmail } from "@/lib/social-run-email";
@@ -22,6 +22,9 @@ const NEUTRAL_ERROR = "No se ha podido registrar esta inscripción. Si ya te apu
 export async function registerSocialRunAction(_prev: SocialRunState, formData: FormData): Promise<SocialRunState> {
   // 1) Interruptor: oculta = la acción no existe para nadie, aunque la llamen directamente.
   if (!socialRunVisible()) return { status: "error", formError: GENERIC_ERROR };
+
+  // 1b) Aún no han abierto las inscripciones: nadie se apunta antes de la hora, aunque llame a la acción directamente.
+  if (!socialRunOpen()) return { status: "error", formError: `Las inscripciones abren el ${SOCIAL_RUN_OPENS_LABEL}.` };
 
   // 2) Honeypot (campo que una persona no ve y un bot suele rellenar).
   const trap = formData.get("hp_trap_field");
@@ -90,7 +93,7 @@ export async function registerSocialRunAction(_prev: SocialRunState, formData: F
     } catch {
       soldOut = false;
     }
-    return { status: "error", formError: soldOut ? `Las ${SOCIAL_RUN.capacity} plazas de la Social Run nocturna están agotadas.` : NEUTRAL_ERROR };
+    return { status: "error", formError: soldOut ? `Las ${SOCIAL_RUN.capacity} plazas de la Night Social Run están agotadas.` : NEUTRAL_ERROR };
   }
 
   const emailSent = await sendSocialRunConfirmationEmail({

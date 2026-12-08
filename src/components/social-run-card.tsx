@@ -18,7 +18,7 @@ type Status = "proximamente" | "abierta" | "ultimas" | "completa";
 
 function statusOf(r: SocialRunCardData): Status {
   const left = Math.max(0, r.capacity - r.taken);
-  if (r.dateISO === null) return "proximamente";
+  if (r.dateISO === null || r.opensLabel) return "proximamente";
   if (left === 0) return "completa";
   return left <= 5 ? "ultimas" : "abierta";
 }
@@ -103,7 +103,7 @@ export function SocialRunCard({ run }: { run: SocialRunCardData }) {
         <div className="mt-auto">
           <div className="flex items-baseline justify-between text-sm">
             <span className="text-[var(--text-dim)]">
-              {status === "proximamente" ? `${run.capacity} plazas` : status === "completa" ? "Plazas agotadas" : `${left} ${left === 1 ? "plaza libre" : "plazas libres"} de ${run.capacity}`}
+              {status === "proximamente" ? (run.opensLabel ? `${run.capacity} plazas · inscripción el ${run.opensLabel}` : `${run.capacity} plazas`) : status === "completa" ? "Plazas agotadas" : `${left} ${left === 1 ? "plaza libre" : "plazas libres"} de ${run.capacity}`}
             </span>
           </div>
           <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--paper-sunken)]">
@@ -114,7 +114,14 @@ export function SocialRunCard({ run }: { run: SocialRunCardData }) {
           </div>
         </div>
 
-        {canJoin ? (
+        {run.href !== null && run.opensLabel ? (
+          <Link
+            href={run.href}
+            className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-[var(--pine)] px-5 py-2.5 text-sm font-semibold text-[var(--pine)] transition-colors hover:bg-[var(--paper-sunken)]"
+          >
+            Abre el {run.opensLabel} <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        ) : canJoin ? (
           <Link
             href={run.href!}
             className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-[var(--pine)] px-5 py-2.5 text-sm font-semibold text-[var(--pine-ink)] transition-opacity hover:opacity-90"

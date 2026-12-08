@@ -93,7 +93,7 @@ export function SocialRunForm() {
         <CircleCheck size={40} className="mx-auto text-[var(--pine)]" aria-hidden="true" />
         <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--ink)]">¡Estás dentro, {state.firstName}!</h2>
         <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-dim)]">
-          Tienes tu plaza en la Social Run nocturna. {SOCIAL_RUN.whereNote}
+          Tienes tu plaza en la Night Social Run. {SOCIAL_RUN.whereNote}
         </p>
         <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--sea)]">Tu localizador</p>
         <p className="mt-1 font-mono text-3xl font-semibold tracking-widest text-[var(--pine)]">{state.reference}</p>
@@ -177,7 +177,7 @@ export function SocialRunForm() {
         <p className="font-semibold text-[var(--ink)]">Información básica sobre protección de datos</p>
         <p className="mt-1">
           <strong className="text-[var(--ink)]">Responsable:</strong> {ORGANIZER.legalName} ({ORGANIZER.nif}).{" "}
-          <strong className="text-[var(--ink)]">Finalidad:</strong> gestionar tu plaza en la Social Run nocturna y avisarte.{" "}
+          <strong className="text-[var(--ink)]">Finalidad:</strong> gestionar tu plaza en la Night Social Run y avisarte.{" "}
           <strong className="text-[var(--ink)]">Legitimación:</strong> tu consentimiento.{" "}
           <strong className="text-[var(--ink)]">Destinatarios:</strong> no se ceden datos salvo obligación legal; proveedores tecnológicos con
           garantías del RGPD.{" "}
@@ -218,7 +218,7 @@ export function SocialRunForm() {
           disabled={isPending}
           className="w-full rounded-sm bg-[var(--pine)] px-6 py-3 text-sm font-semibold text-[var(--pine-ink)] transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
         >
-          {isPending ? "Enviando…" : "Apuntarme a la Social Run nocturna"}
+          {isPending ? "Enviando…" : "Apuntarme a la Night Social Run"}
         </button>
       </div>
     </form>

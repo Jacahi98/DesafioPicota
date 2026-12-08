@@ -9,11 +9,11 @@ import { InscriptionTabs } from "@/components/inscription-tabs";
 import { SocialRunForm } from "@/components/social-run-form";
 import { SocialRunSpots } from "@/components/social-run-spots";
 import { SocialRunMap } from "@/components/social-run-map";
-import { SOCIAL_RUN, socialRunVisible, spotsLeft } from "@/lib/social-run";
+import { SOCIAL_RUN, SOCIAL_RUN_OPENS_LABEL, socialRunOpen, socialRunVisible, spotsLeft } from "@/lib/social-run";
 import { countSocialRunRegistrations } from "@/lib/social-run-db";
 
 export const metadata: Metadata = {
-  title: "Social Run nocturna | Desafío Picota",
+  title: "Night Social Run | Desafío Picota",
   description: "Salida nocturna para correr juntos el domingo 20 de diciembre. 25 plazas.",
   alternates: { canonical: "/social-run" },
 };
@@ -43,6 +43,7 @@ export default async function SocialRunPage({ searchParams }: { searchParams: Pr
     if (Number.isInteger(demo) && demo >= 0) taken = demo;
   }
   const soldOut = spotsLeft(taken) === 0;
+  const open = socialRunOpen();
 
   return (
     <>
@@ -55,7 +56,7 @@ export default async function SocialRunPage({ searchParams }: { searchParams: Pr
         </Link>
 
         <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--ink)] sm:text-5xl">
-          Social Run nocturna
+          Night Social Run
         </h1>
 
         <dl className="mt-9 grid gap-3 sm:grid-cols-2">
@@ -84,13 +85,20 @@ export default async function SocialRunPage({ searchParams }: { searchParams: Pr
         </div>
 
         <div className="mt-10">
-          <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">{soldOut ? "Completo" : "Apúntate"}</h2>
-          {soldOut ? (
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">{!open ? "Inscripción" : soldOut ? "Completo" : "Apúntate"}</h2>
+          {!open ? (
+            <p
+              role="status"
+              className="mt-4 rounded-sm border-2 border-dashed border-[var(--sea)] bg-[var(--paper-raised)] px-5 py-4 text-[15px] text-[var(--ink)]"
+            >
+              <strong>Las inscripciones abren el {SOCIAL_RUN_OPENS_LABEL}.</strong> Vuelve entonces para apuntarte: hay {SOCIAL_RUN.capacity} plazas.
+            </p>
+          ) : soldOut ? (
             <p
               role="status"
               className="mt-4 rounded-sm border-2 border-[var(--accent-rose)] bg-[var(--paper-raised)] px-5 py-4 text-[15px] text-[var(--ink)]"
             >
-              La Social Run nocturna está completa: las {SOCIAL_RUN.capacity} plazas están ocupadas. ¡Gracias a todo el mundo que se ha apuntado!
+              La Night Social Run está completa: las {SOCIAL_RUN.capacity} plazas están ocupadas. ¡Gracias a todo el mundo que se ha apuntado!
             </p>
           ) : (
             <>

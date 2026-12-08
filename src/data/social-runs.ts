@@ -7,6 +7,8 @@
 
 export type SocialRunCardData = {
   id: string;
+  // Si las inscripciones aún no han abierto: cuándo abren, en corto (p. ej. «10 dic, 10:00»). La tarjeta se ve pero no deja apuntarse.
+  opensLabel?: string | null;
   title: string;
   // Día en formato AAAA-MM-DD (hora de Madrid), o null si aún no hay fecha.
   dateISO: string | null;

@@ -150,7 +150,7 @@ export default function PrivacidadPage() {
           {socialRunVisible() && (
             <Section title="Social Run">
               <p>
-                Si te apuntas a la Social Run nocturna ({SOCIAL_RUN.when}), tratamos únicamente tu nombre y apellidos, email, teléfono y sexo,
+                Si te apuntas a la Night Social Run ({SOCIAL_RUN.when}), tratamos únicamente tu nombre y apellidos, email, teléfono y sexo,
                 junto con la confirmación de que eres mayor de edad y de que participas voluntariamente.
               </p>
               <p>

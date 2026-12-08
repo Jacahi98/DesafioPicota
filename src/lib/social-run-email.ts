@@ -27,13 +27,13 @@ function html(p: Params) {
             <tr>
               <td style="padding:32px 32px 8px 32px;">
                 <p style="margin:0 0 4px 0;font:800 13px/1 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${COLOR.pine};">
-                  Desafío Picota · Social Run nocturna
+                  Desafío Picota · Night Social Run
                 </p>
                 <p style="margin:0 0 24px 0;font:600 10px/1 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${COLOR.textFaint};">
                   Correr juntos · Liencres, Cantabria
                 </p>
                 <h1 style="margin:0 0 24px 0;font:700 22px/1.25 -apple-system,Helvetica,Arial,sans-serif;color:${COLOR.ink};">
-                  ¡Ya tienes tu plaza en la Social Run nocturna, ${escapeHtml(p.firstName)}!
+                  ¡Ya tienes tu plaza en la Night Social Run, ${escapeHtml(p.firstName)}!
                 </h1>
               </td>
             </tr>
@@ -70,12 +70,12 @@ function html(p: Params) {
 // El correo completo (asunto, HTML y texto plano). Separado del envío para poder verlo sin mandar nada.
 export function renderSocialRunEmail(p: Params) {
   return {
-    subject: `Social Run nocturna: plaza confirmada — ${p.reference}`,
+    subject: `Night Social Run: plaza confirmada — ${p.reference}`,
     html: html(p),
     text: [
       `Hola ${p.firstName},`,
       "",
-      "¡Ya tienes tu plaza en la Social Run nocturna del Desafío Picota!",
+      "¡Ya tienes tu plaza en la Night Social Run del Desafío Picota!",
       "",
       ...detailRows(p).map(([label, value]) => `  ${label}: ${value}`),
       "",
@@ -131,7 +131,7 @@ function organizerHtml(p: OrganizerParams) {
             <tr>
               <td style="padding:32px 32px 8px 32px;">
                 <p style="margin:0 0 4px 0;font:800 13px/1 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${COLOR.pine};">
-                  Desafío Picota · Social Run nocturna
+                  Desafío Picota · Night Social Run
                 </p>
                 <p style="margin:0 0 24px 0;font:600 10px/1 -apple-system,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${COLOR.textFaint};">
                   Aviso para la organización
@@ -163,10 +163,10 @@ function organizerHtml(p: OrganizerParams) {
 
 export function renderSocialRunOrganizerEmail(p: OrganizerParams) {
   return {
-    subject: `Nueva inscripción Social Run nocturna: ${p.firstName} ${p.lastName} (${p.taken}/${SOCIAL_RUN.capacity})`,
+    subject: `Nueva inscripción Night Social Run: ${p.firstName} ${p.lastName} (${p.taken}/${SOCIAL_RUN.capacity})`,
     html: organizerHtml(p),
     text: [
-      `Nueva inscripción en la Social Run nocturna (${SOCIAL_RUN.when}, ${SOCIAL_RUN.place.name}):`,
+      `Nueva inscripción en la Night Social Run (${SOCIAL_RUN.when}, ${SOCIAL_RUN.place.name}):`,
       "",
       ...organizerRows(p).map(([label, value]) => `  ${label}: ${value}`),
     ].join("\n"),

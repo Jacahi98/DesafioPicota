@@ -8,6 +8,8 @@ import {
   generateSocialRunReference,
   socialRunSchema,
   socialRunVisible,
+  socialRunOpen,
+  SOCIAL_RUN_OPENS_AT,
   spotsLeft,
 } from "./social-run.ts";
 
@@ -84,4 +86,12 @@ test("localizador: formato SR- + 6 caracteres sin ambiguos y todos distintos", (
     vistos.add(ref);
   }
   assert.ok(vistos.size > 495);
+});
+
+test("las inscripciones abren el 10 de diciembre de 2026 a las 10:00 (hora de Madrid)", () => {
+  assert.equal(SOCIAL_RUN_OPENS_AT.toISOString(), "2026-12-10T09:00:00.000Z");
+  assert.equal(socialRunOpen(new Date("2026-12-08T18:00:00Z")), false); // hoy: cerradas
+  assert.equal(socialRunOpen(new Date("2026-12-10T08:59:59Z")), false); // un segundo antes
+  assert.equal(socialRunOpen(new Date("2026-12-10T09:00:00Z")), true); // en punto
+  assert.equal(socialRunOpen(new Date("2026-12-20T16:00:00Z")), true); // el día de la carrera
 });
